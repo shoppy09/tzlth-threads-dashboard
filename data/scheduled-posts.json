@@ -2597,16 +2597,29 @@
       }
     ],
     "scheduled_at": "2026-11-29T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T13:06:02+08:00",
-    "published_at": null,
+    "published_at": "2026-11-29T11:03:58.528902+08:00",
     "error": null,
     "title": "催了三次別的部門還是不動，問題常常不在催得不夠",
     "approved_hash": "281b0ac9254ad52eba5ba89f25a310059b68e994bc21be6234b4b22af9cf0ff0",
     "approved_at": "2026-11-26T13:06:02+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-11-29-Threads-催別的部門.md",
-    "lease_acquired_at": "2026-11-29T11:00:00.618422+08:00"
+    "post_ids": [
+      "17921893467524485",
+      "18117672194154857",
+      "17939997087555848",
+      "17896575120621379",
+      "18174861796476584",
+      "18114237479231071"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgT0FuoFV8X",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgT0FuoFV8X"
+    }
   },
   {
     "id": "d5e0370c-9dae-49c5-b6ce-b084aa6cc2e7",
