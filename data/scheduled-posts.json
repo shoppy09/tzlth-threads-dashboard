@@ -2389,16 +2389,26 @@
       }
     ],
     "scheduled_at": "2026-11-29T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T09:29:52+08:00",
-    "published_at": null,
+    "published_at": "2026-11-29T19:01:56.532720+08:00",
     "error": null,
     "title": "位子沒補、工作分到你身上，先做哪一件事？",
     "approved_hash": "e1d1e349497c72009c5cc2cdd25031da7a7339ddfd89e61c891fc6627b3ee35b",
     "approved_at": "2026-11-26T09:29:52+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-11-29-FB-位子沒補工作分到你身上.md",
-    "lease_acquired_at": "2026-11-29T19:00:00.234438+08:00"
+    "post_ids": [
+      "18394564870237121",
+      "18090618041320296",
+      "18118748102116260"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgUrBP9nGb1",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgUrBP9nGb1"
+    }
   },
   {
     "id": "56ee089e-7387-4b28-b6d0-42b0433543b5",
