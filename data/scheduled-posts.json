@@ -2662,7 +2662,7 @@
       }
     ],
     "scheduled_at": "2026-11-30T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-11-26T13:06:02+08:00",
     "published_at": null,
     "error": null,
@@ -2670,7 +2670,8 @@
     "approved_hash": "0805ddfcc40f7e9a946a3b7e87d658c6bf8af22bd48722e8b79a85199d212f99",
     "approved_at": "2026-11-26T13:06:02+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-11-30-Threads-沒人算績效的雜事.md"
+    "source_draft": "2026-11-30-Threads-沒人算績效的雜事.md",
+    "lease_acquired_at": "2026-11-30T11:00:00.322229+08:00"
   },
   {
     "id": "aa9ceb73-a317-4a74-9c88-820a3a405e99",
