@@ -49,7 +49,7 @@ jobs:
           PUBLISH_MODE: live
           CROSS_PUBLISH_MODE: live
           TASK: ${{ github.event_name == 'schedule' && 'watch' || inputs.task || 'compare' }}
-          THREADS_TOKEN_EXPIRES_ON: '2026-12-15'
+          THREADS_TOKEN_EXPIRES_ON: '2027-01-29'
         run: python scripts/publish_scheduled.py
 
       - name: 失敗通知
