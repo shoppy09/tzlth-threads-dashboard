@@ -2428,16 +2428,26 @@
       }
     ],
     "scheduled_at": "2026-11-30T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T09:29:52+08:00",
-    "published_at": null,
+    "published_at": "2026-11-30T19:02:00.614112+08:00",
     "error": null,
     "title": "如何讓上司知道你其實做了很多事情",
     "approved_hash": "0214a0b02e0501180df9facc6c709ee2986649f02cfec6873359c3f52fe7ecd5",
     "approved_at": "2026-11-26T09:29:52+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-11-30-FB-讓上司知道你做了很多.md",
-    "lease_acquired_at": "2026-11-30T19:00:00.424526+08:00"
+    "post_ids": [
+      "18648820171022459",
+      "18092865473275422",
+      "18136388482772086"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgXP0MZIHPd",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgXP0MZIHPd"
+    }
   },
   {
     "id": "7f6b6c8f-b6a3-4adb-b206-e34ca92b77ac",
