@@ -2428,7 +2428,7 @@
       }
     ],
     "scheduled_at": "2026-11-30T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-11-26T09:29:52+08:00",
     "published_at": null,
     "error": null,
@@ -2436,7 +2436,8 @@
     "approved_hash": "0214a0b02e0501180df9facc6c709ee2986649f02cfec6873359c3f52fe7ecd5",
     "approved_at": "2026-11-26T09:29:52+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-11-30-FB-讓上司知道你做了很多.md"
+    "source_draft": "2026-11-30-FB-讓上司知道你做了很多.md",
+    "lease_acquired_at": "2026-11-30T19:00:00.424526+08:00"
   },
   {
     "id": "7f6b6c8f-b6a3-4adb-b206-e34ca92b77ac",
