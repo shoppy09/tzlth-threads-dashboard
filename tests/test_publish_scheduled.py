@@ -432,5 +432,25 @@ for name, fn, args in REAL:
         blocked = True
     ck(f'{name} 不帶 opener 會被守衛擋下', blocked and len(NET_ATTEMPTS) == before + 1, NET_ATTEMPTS[before:])
 
+# 2026-12-01（HQ reports/line-push-review-2026-12.md 第 2 步）：週日空跑週彙總——這週沒有空跑紀錄就不送（不分 MODE）；
+#   舊版 MODE=live 時沒有紀錄也送「空跑 0 次」，這一段在舊版會失敗
+_real_read, _real_mode = ps.read_json_file, ps.MODE
+_sun = datetime.fromisoformat('2026-11-29T05:00:00+08:00')
+try:
+    for mode in ('live', 'dry'):
+        ps.MODE = mode
+        ps.read_json_file = lambda p: ([], None)
+        ps.NOTES.clear()
+        ps.weekly_digest(_sun)
+        ck(f'週彙總：{mode} 模式、這週沒有空跑紀錄 → 不送', ps.NOTES == [], ps.NOTES)
+    ps.MODE = 'live'
+    ps.read_json_file = lambda p: ([{'date': '2026-11-28', 'task': 'publish'}], None)
+    ps.NOTES.clear()
+    ps.weekly_digest(_sun)
+    ck('週彙總：這週有空跑紀錄（例：19:00 跨發還在空跑）→ 照送', len(ps.NOTES) == 1 and '空跑 1 次' in ps.NOTES[0], ps.NOTES)
+finally:
+    ps.read_json_file, ps.MODE = _real_read, _real_mode
+    ps.NOTES.clear()
+
 print('合計：' + ('全部通過' if not FAILS else f'{FAILS} 項失敗'))
 sys.exit(1 if FAILS else 0)

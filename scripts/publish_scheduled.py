@@ -594,7 +594,9 @@ def weekly_digest(now):
         return
     since = (now - timedelta(days=7)).date().isoformat()
     recent = [r for r in (log or []) if r.get('date', '') >= since]
-    if MODE != 'live' and not recent:
+    # 2026-12-01（HQ reports/line-push-review-2026-12.md 第 2 步，Tim「執行」）：原本 MODE=live 時沒有空跑紀錄也照送，
+    #   11-22 正式上線後每週都是「發文空跑 0 次」，白佔主帳號額度 ⇒ 這週沒有任何空跑紀錄就不送（不分 MODE）。
+    if not recent:
         return
     pubs = [r for r in recent if r.get('task') == 'publish']
     cmps = [r for r in recent if r.get('task') == 'compare']
