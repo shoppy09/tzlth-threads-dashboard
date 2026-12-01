@@ -2467,7 +2467,7 @@
       }
     ],
     "scheduled_at": "2026-12-01T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-11-26T09:29:52+08:00",
     "published_at": null,
     "error": null,
@@ -2475,7 +2475,8 @@
     "approved_hash": "4c77ba89ddc6eb1b0242daaed54be53915d8c2e0aab91802465867b4c86d0184",
     "approved_at": "2026-11-26T09:29:52+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-01-FB-主管能力不足他自己也這樣想.md"
+    "source_draft": "2026-12-01-FB-主管能力不足他自己也這樣想.md",
+    "lease_acquired_at": "2026-12-01T19:00:00.200204+08:00"
   },
   {
     "id": "3f198888-39a4-44d7-875f-affb58f110b4",
