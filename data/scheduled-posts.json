@@ -2719,7 +2719,7 @@
       }
     ],
     "scheduled_at": "2026-12-01T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-11-26T13:06:02+08:00",
     "published_at": null,
     "error": null,
@@ -2727,7 +2727,8 @@
     "approved_hash": "e604f492fcea1138788b744b69c73b1ffe4be3ba54066336a06f1439a72d5ea8",
     "approved_at": "2026-11-26T13:06:02+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-01-Threads-開會前三件事.md"
+    "source_draft": "2026-12-01-Threads-開會前三件事.md",
+    "lease_acquired_at": "2026-12-01T11:00:00.556025+08:00"
   },
   {
     "id": "6add9669-a635-4c34-9224-d87f83cf27f0",
