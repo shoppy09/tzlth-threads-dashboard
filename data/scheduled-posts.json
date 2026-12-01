@@ -2719,16 +2719,27 @@
       }
     ],
     "scheduled_at": "2026-12-01T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T13:06:02+08:00",
-    "published_at": null,
+    "published_at": "2026-12-01T11:02:43.630564+08:00",
     "error": null,
     "title": "開會之前先確認 3 件事，散會才帶得走結論",
     "approved_hash": "e604f492fcea1138788b744b69c73b1ffe4be3ba54066336a06f1439a72d5ea8",
     "approved_at": "2026-11-26T13:06:02+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-01-Threads-開會前三件事.md",
-    "lease_acquired_at": "2026-12-01T11:00:00.556025+08:00"
+    "post_ids": [
+      "18098529671161806",
+      "18173990881484506",
+      "18083146076737820",
+      "18093387590701735"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgY9rzKFHPs",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgY9rzKFHPs"
+    }
   },
   {
     "id": "6add9669-a635-4c34-9224-d87f83cf27f0",
