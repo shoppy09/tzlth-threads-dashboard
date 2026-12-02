@@ -2506,16 +2506,26 @@
       }
     ],
     "scheduled_at": "2026-12-02T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T09:29:52+08:00",
-    "published_at": null,
+    "published_at": "2026-12-02T19:02:00.231632+08:00",
     "error": null,
     "title": "廁所髒亂的公司該去嗎？面試時觀察環境，判斷是不是一間好公司",
     "approved_hash": "fdab4dfecf7fe851c2ef4c7c7035f799129679178bdb776159cacafa19255583",
     "approved_at": "2026-11-26T09:29:52+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-02-FB-面試時觀察公司環境.md",
-    "lease_acquired_at": "2026-12-02T19:00:00.334503+08:00"
+    "post_ids": [
+      "18096602930194289",
+      "18134219857888836",
+      "17884046295631222"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgcZZ_6kfmr",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgcZZ_6kfmr"
+    }
   },
   {
     "id": "56d3e655-d4c0-446c-91ac-da054c5cc653",
