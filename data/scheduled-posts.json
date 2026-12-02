@@ -2506,7 +2506,7 @@
       }
     ],
     "scheduled_at": "2026-12-02T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-11-26T09:29:52+08:00",
     "published_at": null,
     "error": null,
@@ -2514,7 +2514,8 @@
     "approved_hash": "fdab4dfecf7fe851c2ef4c7c7035f799129679178bdb776159cacafa19255583",
     "approved_at": "2026-11-26T09:29:52+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-02-FB-面試時觀察公司環境.md"
+    "source_draft": "2026-12-02-FB-面試時觀察公司環境.md",
+    "lease_acquired_at": "2026-12-02T19:00:00.334503+08:00"
   },
   {
     "id": "56d3e655-d4c0-446c-91ac-da054c5cc653",
