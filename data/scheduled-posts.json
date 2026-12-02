@@ -2774,16 +2774,27 @@
       }
     ],
     "scheduled_at": "2026-12-02T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T13:06:02+08:00",
-    "published_at": null,
+    "published_at": "2026-12-02T11:02:41.679665+08:00",
     "error": null,
     "title": "想轉去熱門職缺之前，先看完 5 則徵才內容",
     "approved_hash": "dca39323a1bca6fa5908429ac0e22264adf8389212cf4194199315fba46b1b00",
     "approved_at": "2026-11-26T13:06:02+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-02-Threads-顧問觀察熱門職缺.md",
-    "lease_acquired_at": "2026-12-02T11:00:00.537666+08:00"
+    "post_ids": [
+      "18654852352061228",
+      "18133338550873038",
+      "17992138584108876",
+      "18021653522748506"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgbiebyIAWr",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgbiebyIAWr"
+    }
   },
   {
     "id": "b11ee066-39fa-4708-9a50-ac964b58a770",
