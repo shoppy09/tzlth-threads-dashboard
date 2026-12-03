@@ -2837,16 +2837,29 @@
       }
     ],
     "scheduled_at": "2026-12-03T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T13:06:02+08:00",
-    "published_at": null,
+    "published_at": "2026-12-03T11:04:01.627365+08:00",
     "error": null,
     "title": "帶新人三個月後，她才發現自己一直在替他上班",
     "approved_hash": "c5cafa1fe2841b9923372f567a83f008bbaee41be2ca6d83df16b54fe2b280d7",
     "approved_at": "2026-11-26T13:06:02+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-03-Threads-帶新人.md",
-    "lease_acquired_at": "2026-12-03T11:00:00.194406+08:00"
+    "post_ids": [
+      "18346781749279382",
+      "17872883826658447",
+      "18159451213458041",
+      "18103988258425462",
+      "18131238904658612",
+      "18214221406317942"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgeHRPakcOI",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgeHRPakcOI"
+    }
   },
   {
     "id": "26d61dea-3230-482e-9c11-ffa0fcf54d9e",
