@@ -10,8 +10,9 @@
 import json
 import os
 import sys
+import urllib.parse
 from base64 import b64decode, b64encode
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
@@ -44,6 +45,7 @@ class World:
         self.own_posts = list(own_posts)
         self.replies = list(replies)
         self.runs = runs if runs is not None else {}
+        self.runs_status = 200
         self.publish_fail_at = publish_fail_at
         self.readback_text = readback_text or {}
         self.containers = []      # (text, reply_to)
@@ -74,8 +76,18 @@ class World:
             self.dispatches.append((path, body))
             return 204, {}
         if '/runs?' in path:
+            # 2026-12-03（HQ 巡看誤報修正）：照真的 API 套 created／event 篩選，舊程式「只看今天有沒有」的行為才測得出來
+            if self.runs_status != 200:
+                return self.runs_status, {}
             wf = path.split('/workflows/')[1].split('/')[0]
-            return 200, {'workflow_runs': self.runs.get(wf, [])}
+            qs = dict(p.split('=', 1) for p in path.split('?', 1)[1].split('&') if '=' in p)
+            got = self.runs.get(wf, [])
+            created = urllib.parse.unquote(qs.get('created', ''))
+            if created.startswith('>='):
+                got = [r for r in got if r.get('created_at', '') >= created[2:]]
+            if qs.get('event'):
+                got = [r for r in got if r.get('event') == qs['event']]
+            return 200, {'workflow_runs': got, 'total_count': len(got)}
         return 404, {}
 
     def threads_post(self, endpoint, params):
@@ -267,14 +279,113 @@ w = World([entry()], T1230)
 run(w, 'live', 'compare')
 ck('補發＝觸發 publish-scheduled.yml', w.dispatches and 'publish-scheduled.yml' in w.dispatches[0][0] and not w.published)
 
-# 13 巡看：今天該跑的沒跑 → 推
-w = World([entry()], datetime(2026, 10, 29, 13, 30, tzinfo=pc.TW), runs={})
-run(w, 'dry', 'watch')
-ck('巡看：QStash 沒觸發要推', any('10:57' in n for n in ps.NOTES), ps.NOTES)
-w = World([entry()], datetime(2026, 10, 29, 13, 30, tzinfo=pc.TW),
-          runs={'publish-scheduled.yml': [{'event': 'workflow_dispatch'}], 'publish-followup.yml': [{'event': 'workflow_dispatch'}]})
-run(w, 'dry', 'watch')
-ck('巡看：都有跑就不推（非週日）', not ps.NOTES, ps.NOTES)
+# 13 巡看：四個 QStash 觸發時段有沒有跑（2026-12-03 HQ 巡看誤報修正）
+#    真實樣本 A：12-03 GitHub 排程巡看在台灣 12:07 才跑（比 12:30 比對還早），舊程式只看「今天有沒有比對紀錄」→ 誤報 12:30 沒跑
+#    真實樣本 B：10-28 12:30 QStash 還沒建（16:07 才建），但 11:07 有一次手動比對，舊程式把它當成有跑 → 漏報
+#    規則：時段＋15 分落在（上一次成功的排程巡看, 現在］才檢查；有跑＝那支 workflow 在時段前 5 分～後 60 分有一次 workflow_dispatch
+def R(event, tw, conclusion='success'):
+    t = datetime.fromisoformat(tw + '+08:00').astimezone(timezone.utc)
+    return {'event': event, 'created_at': t.strftime('%Y-%m-%dT%H:%M:%SZ'), 'conclusion': conclusion}
+
+
+def D(tw):
+    return R('workflow_dispatch', tw)
+
+
+def S(tw, conclusion='success'):
+    return R('schedule', tw, conclusion)
+
+
+def TWT(s):
+    return datetime.fromisoformat(s + '+08:00')
+
+
+def day_q(*days):
+    q = []
+    for d in days:
+        q += [entry(f'm{d}', f'{d}T11:00:00+08:00', status='published'),
+              entry(f'x{d}', f'{d}T19:00:00+08:00', cells=CROSS0, source=ps.CROSS_SOURCE, status='published')]
+    return q
+
+
+CROSS0 = ['跨發標題\n​\n第一格', '第二格']
+PUB, FOL = 'publish-scheduled.yml', 'publish-followup.yml'
+
+
+def watch(now, pub, fol, queue=None, status=200):
+    w = World(queue if queue is not None else day_q('2026-12-02', '2026-12-03'), TWT(now), runs={PUB: pub, FOL: fol})
+    w.runs_status = status
+    run(w, 'live', 'watch', cross='live')
+    return w
+
+
+PUB_1202 = [D('2026-12-02T10:57:01'), D('2026-12-02T18:57:01'), D('2026-12-02T22:15:31')]   # 22:15＝手動預跑
+FOL_1202 = [S('2026-12-02T06:57:08'), D('2026-12-02T12:30:03'), D('2026-12-02T20:30:04')]
+
+# A 真實樣本：12-03 12:07，10:57 有跑、12:30 還沒到 → 不推
+watch('2026-12-03T12:07:02', PUB_1202 + [D('2026-12-03T10:57:01')], FOL_1202)
+ck('巡看〔真實樣本 12-03〕：12:07 跑、12:30 還沒到 → 不報 12:30', not ps.NOTES, ps.NOTES)
+
+# 10:57 正例／負例
+watch('2026-12-03T12:07:02', PUB_1202, FOL_1202)
+ck('巡看：今天 10:57 沒跑 → 報，寫日期', len(ps.NOTES) == 1 and '12/03 10:57' in ps.NOTES[0], ps.NOTES)
+
+# 12:30 正例／負例
+watch('2026-12-03T13:30:00', PUB_1202 + [D('2026-12-03T10:57:01')], FOL_1202)
+ck('巡看：13:30 還沒有 12:30 比對 → 報', len(ps.NOTES) == 1 and '12/03 12:30' in ps.NOTES[0], ps.NOTES)
+watch('2026-12-03T13:30:00', PUB_1202 + [D('2026-12-03T10:57:01')], FOL_1202 + [D('2026-12-03T12:30:03')])
+ck('巡看：13:30、10:57 和 12:30 都有跑 → 不報', not ps.NOTES, ps.NOTES)
+
+# 18:57 正例／負例
+watch('2026-12-03T19:30:00', PUB_1202 + [D('2026-12-03T10:57:01')], FOL_1202 + [D('2026-12-03T12:30:03')])
+ck('巡看：19:30 只有早上的發文紀錄 → 報 18:57', len(ps.NOTES) == 1 and '12/03 18:57' in ps.NOTES[0], ps.NOTES)
+watch('2026-12-03T19:30:00', PUB_1202 + [D('2026-12-03T10:57:01'), D('2026-12-03T18:57:03')], FOL_1202 + [D('2026-12-03T12:30:03')])
+ck('巡看：19:30、18:57 有跑、20:30 還沒到 → 不報', not ps.NOTES, ps.NOTES)
+
+# 20:30 正例／負例：隔天早上巡看回頭查前一晚
+PUB_1203 = PUB_1202 + [D('2026-12-03T10:57:01'), D('2026-12-03T18:57:03')]
+FOL_1203 = FOL_1202 + [S('2026-12-03T12:07:02'), D('2026-12-03T12:30:03')]
+watch('2026-12-04T06:57:00', PUB_1203, FOL_1203, queue=day_q('2026-12-02', '2026-12-03', '2026-12-04'))
+ck('巡看：隔天 06:57、前一晚 20:30 沒跑 → 報', len(ps.NOTES) == 1 and '12/03 20:30' in ps.NOTES[0], ps.NOTES)
+watch('2026-12-04T06:57:00', PUB_1203, FOL_1203 + [D('2026-12-03T20:30:02')], queue=day_q('2026-12-02', '2026-12-03', '2026-12-04'))
+ck('巡看：隔天 06:57、前一晚都有跑、今天還沒到 → 不報', not ps.NOTES, ps.NOTES)
+
+# B 真實樣本：10-28 12:30 沒觸發，只有 11:07 的手動比對 → 要報（舊程式漏報）
+watch('2026-10-28T18:43:56', [D('2026-10-28T11:05:42')], [D('2026-10-28T11:07:24')],
+      queue=[entry('m', '2026-10-28T11:00:00+08:00', status='published')])
+ck('巡看〔真實樣本 10-28〕：只有 11:07 手動比對，不算 12:30 有跑 → 報', any('10/28 12:30' in n for n in ps.NOTES), ps.NOTES)
+# ⚠️ 已知殘餘：10-28 10:57 其實也沒有 QStash 觸發，但 11:05 有一次手動執行落在時段內，分不出來（兩者觸發者都是同一個帳號）→ 不報。
+#    鎖住現況，改判斷時要知道這一條的取捨（HQ 2026-12-03 查照第 7 版 B 維）
+ck('巡看〔真實樣本 10-28，已知殘餘〕：時段內有手動執行 → 當成有跑、不報 10:57', not any('10:57' in n for n in ps.NOTES), ps.NOTES)
+
+# 手動預跑不算 18:57（時段範圍外）
+watch('2026-12-03T19:30:00', PUB_1202 + [D('2026-12-03T10:57:01'), D('2026-12-03T14:15:00')], FOL_1202 + [D('2026-12-03T12:30:03')])
+ck('巡看：14:15 手動預跑不算 18:57 有跑 → 報', any('12/03 18:57' in n for n in ps.NOTES), ps.NOTES)
+
+# 上一次巡看：只算成功跑完的
+_P = [D('2026-12-02T10:57:01'), D('2026-12-02T18:57:01'), D('2026-12-03T10:57:01')]
+_F = [S('2026-12-01T20:00:00'), D('2026-12-02T20:30:04')]           # 12-02 12:30 沒跑
+watch('2026-12-03T12:07:02', _P, _F + [S('2026-12-02T13:00:00', 'failure')])
+ck('巡看：上一次巡看失敗不算，往前找 → 抓到 12-02 12:30 沒跑', [n for n in ps.NOTES if '12/02 12:30' in n] and len(ps.NOTES) == 1, ps.NOTES)
+watch('2026-12-03T12:07:02', _P, _F + [S('2026-12-02T13:00:00')])
+ck('巡看：上一次成功在 12-02 13:00 → 12:30 那個時段歸它管，不重報', not ps.NOTES, ps.NOTES)
+
+# 中間停太久
+watch('2026-12-03T12:07:02', [D('2026-12-03T10:57:01')], [S('2026-12-01T10:00:00')], queue=day_q('2026-12-03'))
+ck('巡看：上一次巡看在 50 小時前 → 報「中間沒有巡看」', len(ps.NOTES) == 1 and '沒有巡看' in ps.NOTES[0], ps.NOTES)
+watch('2026-12-03T12:07:02', [D('2026-12-03T10:57:01')], [S('2026-12-02T06:57:00')], queue=day_q('2026-12-03'))
+ck('巡看：上一次巡看在 29 小時前 → 不報「中間沒有巡看」', not ps.NOTES, ps.NOTES)
+
+# 讀不到執行紀錄、那天沒有文
+watch('2026-12-03T13:30:00', [], [], status=500)
+ck('巡看：讀不到執行紀錄 → 不推（只寫摘要）', not ps.NOTES and any('讀不到' in s for s in ps.SUMMARY), (ps.NOTES, ps.SUMMARY))
+watch('2026-12-03T13:30:00', [], [S('2026-12-02T20:00:00')], queue=[])
+ck('巡看：那天沒有排程的文 → 不檢查、不推', not ps.NOTES, ps.NOTES)
+
+# 排程巡看用自己的併發群組（GitHub：同群組新排進來的會取消原本在等的那一個，不能讓巡看擠掉補發）
+_fol_yml = open(os.path.join(HERE, '..', '.github', 'workflows', 'publish-followup.yml'), encoding='utf-8').read()
+ck('workflow：排程巡看不跟發文同一個併發群組',
+   "github.event_name == 'schedule' && 'threads-watch' || 'threads-publish'" in _fol_yml, 'publish-followup.yml concurrency')
 
 # 13b 空跑：昨天的 pending 不再報「晚了」（空跑不寫佇列，昨天那筆永遠是 pending）
 w = World([entry(when='2026-10-28T11:00:00+08:00')], T1057)

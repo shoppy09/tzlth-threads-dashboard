@@ -10,7 +10,8 @@ publish_scheduled.py — Threads 排程發文（看板 A-28）
                live＝當天還沒發的觸發 publish 補發一次（晚 2 小時內），⛔ 補發也只在 publish-scheduled.yml 裡發，
                所以「停用 publish-scheduled.yml」（schedule_control.py pause A-28）＝全部停住
       watch    GitHub 自己的排程（publish-followup.yml；cron 04:30 UTC，2026-10-28～11-05 實際在台灣 18:30～20:44 才跑）：
-               只看不發——當天該跑的沒跑、到期的文還沒發、週日彙總、token 到期提醒
+               只看不發——QStash 四個觸發時段有沒有跑（2026-12-03 起逐時段、從上一次成功巡看回看，見 WATCH_SLOTS）、
+               到期的文還沒發、週日彙總、token 到期提醒
       probe    手動：驗 token、回覆權限（threads_publishing_limit 需 threads_manage_replies）、建一個不發布的容器
       preflight 手動：未來 10 天的 19:00 跨發逐格建不發布的容器（上線前與每批核准後驗 API 收不收；不發文、不寫佇列）
   - 2026-11-05（HQ RCF-295）19:00 FB 跨發併入同一條路：佇列 source＝hq-fb-cross，模式看 CROSS_PUBLISH_MODE（Tim 裁直接上線，
@@ -174,12 +175,21 @@ def dispatch(workflow, inputs):
     return st in (200, 204), st, body
 
 
-def runs_today(workflow, today):
-    q = urllib.parse.quote(f'>={today}')
-    st, body = gh_api('GET', f'/repos/{REPO}/actions/workflows/{workflow}/runs?created={q}&per_page=20')
+def list_runs(workflow, since):
+    """since 之後建立的執行紀錄（每筆加 _t＝建立時間）；讀不到回 None。"""
+    stamp = since.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    q = urllib.parse.quote(f'>={stamp}')
+    st, body = gh_api('GET', f'/repos/{REPO}/actions/workflows/{workflow}/runs?created={q}&per_page=100')
     if st != 200:
         return None
-    return [r for r in body.get('workflow_runs', []) if r.get('event') == 'workflow_dispatch']
+    out = []
+    for r in body.get('workflow_runs', []):
+        try:
+            r['_t'] = datetime.fromisoformat(r['created_at'].replace('Z', '+00:00'))
+        except (KeyError, ValueError, AttributeError):
+            continue
+        out.append(r)
+    return out
 
 
 # ── Threads API ──────────────────────────────────────────────────────────────
@@ -564,18 +574,74 @@ def run_compare():
         append_dry_log(rec)
 
 
+# 巡看檢查的 QStash 觸發時段（HQ 2026-12-03 巡看誤報修正，查照第 7 版，Tim「按照你的建議，執行」）：
+#   GitHub 排程巡看實際晚 6～24 小時、時間亂飄（12-03 在台灣 12:07 跑，比 12:30 比對還早 → 誤報「12:30 沒跑」）。
+#   改成逐時段判斷：時段＋15 分落在（上一次「成功跑完」的排程巡看, 現在］才檢查，最多回看 72 小時；
+#   有跑＝那支 workflow 在時段前 5 分～後 60 分內有一次 workflow_dispatch（QStash 重試 2 次約 3 分鐘內送完）。
+#   ⚠️ 已知殘餘：時段內剛好有手動執行（預跑、測試）會被當成有跑——觸發者是同一個帳號，分不出來（10-28 10:57 實例，測試有鎖）。
+WATCH_SLOTS = (
+    # (顯示, workflow, 時, 分, 看哪一類文)
+    ('10:57 的發文觸發', PUBLISH_WORKFLOW, 10, 57, 'orig'),
+    ('12:30 的比對／補發觸發', FOLLOWUP_WORKFLOW, 12, 30, 'orig'),
+    ('18:57 的跨發觸發', PUBLISH_WORKFLOW, 18, 57, 'cross'),
+    ('20:30 的跨發補發觸發', FOLLOWUP_WORKFLOW, 20, 30, 'cross'),
+)
+WORKFLOW_TITLES = {PUBLISH_WORKFLOW: 'Publish Scheduled Threads Posts', FOLLOWUP_WORKFLOW: 'Threads Publish Follow-up'}
+SLOT_CHECK_AFTER = timedelta(minutes=15)
+SLOT_RUN_BEFORE = timedelta(minutes=5)
+SLOT_RUN_AFTER = timedelta(minutes=60)
+WATCH_DEFAULT_LOOKBACK = timedelta(hours=24)
+WATCH_MAX_LOOKBACK = timedelta(hours=72)
+WATCH_GAP_WARN = timedelta(hours=48)
+
+
+def tw_fmt(t):
+    return t.astimezone(TW_OFFSET).strftime('%m/%d %H:%M')
+
+
+def check_triggers(posts, now):
+    """上一次成功的排程巡看之後，到時間的 QStash 觸發有沒有跑。"""
+    earliest = now - WATCH_MAX_LOOKBACK - timedelta(hours=2)
+    runs = {wf: list_runs(wf, earliest) for wf in (PUBLISH_WORKFLOW, FOLLOWUP_WORKFLOW)}
+    if any(v is None for v in runs.values()):
+        summary('- 觸發檢查：讀不到 GitHub 執行紀錄，這次不檢查')
+        return
+    prev = [r['_t'] for r in runs[FOLLOWUP_WORKFLOW]
+            if r.get('event') == 'schedule' and r.get('conclusion') == 'success' and r['_t'] < now]
+    if not prev:
+        since = now - WATCH_DEFAULT_LOOKBACK
+    else:
+        last = max(prev)
+        if now - last > WATCH_GAP_WARN:
+            note(f'Threads 巡看上次在 {tw_fmt(last)}，中間 {int((now - last).total_seconds() // 3600)} 小時沒有巡看'
+                 f'（GitHub 排程延後或跳過）；這次最多回看 {int(WATCH_MAX_LOOKBACK.total_seconds() // 3600)} 小時')
+        since = max(last, now - WATCH_MAX_LOOKBACK)
+    kinds = {}
+    for e in posts:
+        d = (e.get('scheduled_at') or '')[:10]
+        kinds.setdefault(d, set()).add('cross' if e.get('source') == CROSS_SOURCE else 'orig')
+    checked = 0
+    day = since.astimezone(TW_OFFSET).date()
+    while day <= now.astimezone(TW_OFFSET).date():
+        for name, wf, hh, mm, kind in WATCH_SLOTS:
+            slot = datetime(day.year, day.month, day.day, hh, mm, tzinfo=TW_OFFSET)
+            if not (since < slot + SLOT_CHECK_AFTER <= now) or kind not in kinds.get(day.isoformat(), ()):
+                continue
+            checked += 1
+            if not any(r.get('event') == 'workflow_dispatch' and slot - SLOT_RUN_BEFORE <= r['_t'] <= slot + SLOT_RUN_AFTER
+                       for r in runs[wf]):
+                note(f'Threads 排程：{day:%m/%d} {name}（QStash）沒有跑。當天的文有沒有發出，隔天總部健康巡查會核對；'
+                     f'要馬上確認就看 GitHub Actions「{WORKFLOW_TITLES[wf]}」那天的執行紀錄')
+        day += timedelta(days=1)
+    summary(f'- 觸發檢查：{tw_fmt(since)} 之後到時間的時段 {checked} 個')
+
+
 def run_watch():
     now = now_tw()
-    today = now.date().isoformat()
     posts, _ = read_scheduled_file()
+    check_triggers(posts, now)
     due = [e for e in today_entries(posts, now)]
     if due:
-        pub = runs_today(PUBLISH_WORKFLOW, today)
-        fol = runs_today(FOLLOWUP_WORKFLOW, today)
-        if pub is not None and not pub:
-            note('Threads 排程：今天有到期的串文，但 10:57 的發文觸發（QStash）沒有跑')
-        if fol is not None and not fol:
-            note('Threads 排程：12:30 的比對／補發觸發（QStash）今天沒有跑')
         if any_live():
             for e in [x for x in due if entry_mode(x) == 'live']:
                 if e.get('status') == 'pending' and now - pc.parse_ts(e['scheduled_at']) > timedelta(minutes=30):

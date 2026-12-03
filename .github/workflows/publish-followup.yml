@@ -8,6 +8,10 @@ name: Threads Publish Follow-up
 #   空跑 9 次全過、比對 10 次 9 同 1 異〔Tim 手發合格〕，Tim 裁縮短 2 週；11-06／11-07 待發已 retire；預跑 run 42170095013
 #   14 則 61 格全 FINISHED）。監督到 11-21；退回＝這兩支改回 dry。HQ RCF-278 補記。
 # - schedule（GitHub 自己的排程；2026-10-28～11-05 實際在台灣 18:30～20:44 才跑，HQ 2026-11-05 更正）：TASK=watch——只看不發：今天該跑的沒跑、還沒發出、週日彙總、token 到期。
+# - 2026-12-03（HQ 巡看誤報修正，Tim「按照你的建議，執行」）：排程巡看實際晚 6～24 小時、時間亂飄（12-03 在台灣 12:07 跑，
+#   比 12:30 比對還早 → 誤報「12:30 沒跑」）。巡看改成逐時段檢查 10:57／12:30／18:57／20:30，從上一次成功的巡看回看；
+#   並改用自己的併發群組 threads-watch：GitHub 同一群組新排進來的會取消原本在等的那一個，巡看不能擠掉正在等的補發。
+#   巡看只讀（不寫 repo 檔），和發文、比對同時跑沒有衝突。
 on:
   workflow_dispatch:
     inputs:
@@ -17,10 +21,10 @@ on:
         type: choice
         options: [compare, watch]
   schedule:
-    - cron: '30 4 * * *'   # UTC 04:30＝台灣 12:30；實際晚 6～8 小時，只當巡看用，時間不可靠
+    - cron: '30 4 * * *'   # UTC 04:30＝台灣 12:30；實際晚 6～24 小時（2026-12 實測），只當巡看用，時間不可靠
 
 concurrency:
-  group: threads-publish
+  group: ${{ github.event_name == 'schedule' && 'threads-watch' || 'threads-publish' }}
   cancel-in-progress: false
 
 jobs:
