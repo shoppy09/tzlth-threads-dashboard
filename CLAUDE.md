@@ -244,6 +244,7 @@ Token 必須有 `threads_content_publish` scope，可用「測試發文權限」
 
 | 日期 | 修改內容 | 執行視窗 | 狀態 |
 |------|---------|---------|------|
+| 2026-12-03 | 【DEV/SOC】**巡看誤報修正（HQ，Tim「按照你的建議，執行」）**：12-03 巡看 12:07 跑、早於 12:30 比對 → 誤報；改逐時段查 10:57／12:30／18:57／20:30、從上次成功巡看回看，排程巡看併發群組改 threads-watch（`3d3022e`）；回測 36 次 0 誤報；測試 70→86。詳 archive-2026-12 | HQ 45d71e6a | ✅ |
 | 2026-12-01 | 【DEV/SOC】60d3da7：週日空跑週彙總改成這週沒有空跑紀錄就不送（原本 MODE=live 時照送「空跑 0 次」，白佔 LINE 主帳號額度）；測試 +3、舊版會失敗。HQ reports/line-push-review-2026-12.md 第 2 步 | 一人公司架構規劃場 638fa58b | ✅ |
 | 2026-11-30 | 【SEC/SOC】**Threads 權杖延長到 2027-01-29（HQ Tim 選甲）**：官方延長端點、值不印出；本 repo 密鑰與 Vercel 變數更新、兩支發文工作流程到期日改（`772c4c6`）；`vercel --prod --yes` 會跑成預覽，用 `vercel deploy --prod`。詳 archive／HQ security-log | HQ 61876f91 | ✅ |
 | 2026-11-11 | 【DEV/SEC】**API 回應解析加防護（HQ tasks L174）**：nl-convert／publish-single／test-publish 4 處壞回應不再掛到逾時，回 502＋message（`lib/parse-json.js`，`4a540b4`）；node --test 17/17、線上驗證 ✅。詳 archive／HQ deploy-verify SYS-02-2026-11-11-json-guard | HQ 主對話 5b64e28c | ✅ |
@@ -263,13 +264,12 @@ Token 必須有 `threads_content_publish` scope，可用「測試發文權限」
 | 2026-09-24 | 【DEV】新增 `.gitattributes`：文字檔一律以 LF 存入 repo、二進位檔明列不轉換（總部批次:B28／RCF-198 統一推送）。本 repo renormalize 零檔變動（index 原本即全為 LF）；零程式碼改動 | tzlth-hq（批次:B28） | ✅ |
 | 2026-09-08 | 【DEV】Gemini 換模 `2.5-flash`→`3.1-flash-lite`，四個呼叫點補 `thinkingBudget: 0`（3.5-flash-lite 拒收 thinkingConfig）。全文見 `CLAUDE-archive-2026-10.md` | 總部視窗 | ✅ |
 | 2026-08-30 | 【DEV】時段功能補 UTC→台灣時區轉換（四個 live 觸點原錯位 8 小時，載入邊界 `utcToTaipei()`）。全文見 `CLAUDE-archive-2026-10.md` | 總部視窗 | ✅ |
-| 2026-06-22 | 【DEV】加抓真 shares 指標、分離 quotes（fetch-threads.js＋server.js，舊文 shares 不可得不歸零）。全文見 `CLAUDE-archive-2026-10.md` | 總部視窗 | ✅ |
 
 ---
 ## 總部連結（TZLTH-HQ）
 - 系統代號：SYS-02
 - 總部路徑：C:\Users\USER\Desktop\tzlth-hq
 - HQ 角色：Threads 內容的數據中心。追蹤發文績效、追蹤者成長、提供 AI 內容建議，支撐行銷部決策。
-- 存檔規定：資料抓取由 tzlth-hq `fetch-threads.yml`（canonical，每天 09:00/21:00 台灣時間）自動 fetch + git commit + push。手動發文時 pub-history.json 自動記錄（本機 server.js 版）。**Threads 日更排程發文（A-28，HQ RCF-278）**：`scripts/publish_scheduled.py`（PUBLISH_MODE dry／live；TASK publish／compare／watch／probe）＋`publish_controls.py`＋`notify_line.py`；`publish-scheduled.yml`（QStash 10:57，所有發文只在這支）、`publish-followup.yml`（QStash 12:30 比對／補發；GitHub 排程只看不發）；空跑紀錄 `data/publish-dry-log.json`；測試 `tests/test_publish_scheduled.py`。Claude 手動修改任何檔案後必須立即 push。
+- 存檔規定：資料抓取由 tzlth-hq `fetch-threads.yml`（canonical，每天 09:00/21:00 台灣時間）自動 fetch + git commit + push。手動發文時 pub-history.json 自動記錄（本機 server.js 版）。**Threads 日更排程發文（A-28，HQ RCF-278）**：`scripts/publish_scheduled.py`（PUBLISH_MODE dry／live；TASK publish／compare／watch／probe）＋`publish_controls.py`＋`notify_line.py`；`publish-scheduled.yml`（QStash 10:57，所有發文只在這支）、`publish-followup.yml`（QStash 12:30／20:30 比對／補發；GitHub 排程只看不發，2026-12-03 起逐時段檢查四個 QStash 觸發、併發群組 threads-watch）；空跑紀錄 `data/publish-dry-log.json`；測試 `tests/test_publish_scheduled.py`。Claude 手動修改任何檔案後必須立即 push。
 - 拉取欄位：follower-history.json（追蹤者數）、threads-data.json 最後 20 筆（近期貼文績效）、threads-data.json `fetchedAt`（確認 ≤24h，取代已棄用的 auto-fetch.log）
 ---
