@@ -2545,7 +2545,7 @@
       }
     ],
     "scheduled_at": "2026-12-03T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-11-26T09:29:52+08:00",
     "published_at": null,
     "error": null,
@@ -2553,7 +2553,8 @@
     "approved_hash": "f1854d71deb47ee2b6e2bc212a8c27381fc75fc2e90c6fda448fdd78dc6f50f6",
     "approved_at": "2026-11-26T09:29:52+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-03-FB-石沉型履歷三頁.md"
+    "source_draft": "2026-12-03-FB-石沉型履歷三頁.md",
+    "lease_acquired_at": "2026-12-03T19:00:00.388962+08:00"
   },
   {
     "id": "62ede112-4a3a-4b17-9ff0-8b6ce8cc6065",
