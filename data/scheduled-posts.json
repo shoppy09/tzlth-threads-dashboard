@@ -2902,16 +2902,29 @@
       }
     ],
     "scheduled_at": "2026-12-04T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T13:06:02+08:00",
-    "published_at": null,
+    "published_at": "2026-12-04T11:04:04.503258+08:00",
     "error": null,
     "title": "聚餐回家後一直重播那句話，你要先分清兩件事",
     "approved_hash": "0da741c40eed872cb5ddeac63d18d98c24773e8d8f7cb120630fb2d6aff84093",
     "approved_at": "2026-11-26T13:06:02+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-04-Threads-聚餐後重播.md",
-    "lease_acquired_at": "2026-12-04T11:00:00.302720+08:00"
+    "post_ids": [
+      "18083430812741468",
+      "18112966223252102",
+      "18140891290639794",
+      "17917976811505391",
+      "17957766201338701",
+      "18100148318129960"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DggsEFPjICl",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DggsEFPjICl"
+    }
   },
   {
     "id": "6d23ee7e-09ed-4c3e-ad25-356fca2bdd9b",
