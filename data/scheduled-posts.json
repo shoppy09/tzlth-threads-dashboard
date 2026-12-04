@@ -2584,16 +2584,26 @@
       }
     ],
     "scheduled_at": "2026-12-04T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T09:29:52+08:00",
-    "published_at": null,
+    "published_at": "2026-12-04T19:02:00.983014+08:00",
     "error": null,
     "title": "員工辭的不是工作，而是他上司的為人與管理",
     "approved_hash": "a8640cc60181ce5ad1dbe762505559c55b74442562cdaefedd415db79c8f5ae3",
     "approved_at": "2026-11-26T09:29:52+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-04-FB-員工辭的是上司.md",
-    "lease_acquired_at": "2026-12-04T19:00:00.346182+08:00"
+    "post_ids": [
+      "18350746171280462",
+      "17961574335268536",
+      "18122335220004296"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dghi_rEEROG",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dghi_rEEROG"
+    }
   },
   {
     "id": "8cd7cdef-5926-4f74-9b02-c041dd2bdae3",
