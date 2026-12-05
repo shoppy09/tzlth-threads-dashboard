@@ -2967,7 +2967,7 @@
       }
     ],
     "scheduled_at": "2026-12-05T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-11-26T13:06:02+08:00",
     "published_at": null,
     "error": null,
@@ -2975,7 +2975,8 @@
     "approved_hash": "8474a088fc6899c708a0c68ad0ec568b17c17aa61b39bc92c4c9115c6d22d3dc",
     "approved_at": "2026-12-04T09:26:06+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-05-Threads-年度目標.md"
+    "source_draft": "2026-12-05-Threads-年度目標.md",
+    "lease_acquired_at": "2026-12-05T11:00:00.394655+08:00"
   },
   {
     "id": "ea108880-3d71-4e4c-b0ad-545e91e9c553",
