@@ -2623,7 +2623,7 @@
       }
     ],
     "scheduled_at": "2026-12-05T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-11-26T09:29:52+08:00",
     "published_at": null,
     "error": null,
@@ -2631,7 +2631,8 @@
     "approved_hash": "2847336ac40c66dc76fdd0d28dfba434170d841604f55f9b2017d73da252ff00",
     "approved_at": "2026-11-26T09:29:52+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-05-FB-年過45失去聚光燈.md"
+    "source_draft": "2026-12-05-FB-年過45失去聚光燈.md",
+    "lease_acquired_at": "2026-12-05T19:00:00.269928+08:00"
   },
   {
     "id": "be434f41-2ed3-4658-a88f-6248877c8fb9",
