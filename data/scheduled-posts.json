@@ -2623,16 +2623,26 @@
       }
     ],
     "scheduled_at": "2026-12-05T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T09:29:52+08:00",
-    "published_at": null,
+    "published_at": "2026-12-05T19:01:59.990391+08:00",
     "error": null,
     "title": "年過 45，彷彿在職場上失去了聚光燈？",
     "approved_hash": "2847336ac40c66dc76fdd0d28dfba434170d841604f55f9b2017d73da252ff00",
     "approved_at": "2026-11-26T09:29:52+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-05-FB-年過45失去聚光燈.md",
-    "lease_acquired_at": "2026-12-05T19:00:00.269928+08:00"
+    "post_ids": [
+      "18515550274103266",
+      "18134572666880004",
+      "18119704652020266"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgkHyhGFchb",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgkHyhGFchb"
+    }
   },
   {
     "id": "be434f41-2ed3-4658-a88f-6248877c8fb9",
