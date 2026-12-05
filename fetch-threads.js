@@ -309,9 +309,14 @@ async function main() {
       isQuotePost: t.is_quote_post === true,
     });
 
+    // 2026-12-05（HQ 6A，tasks「fetch-threads 一次跑約 15 分鐘」）：拿掉每 5 篇固定停 1.5 秒。
+    //   原本是 04-12 首版就有的預防，沒有任何速率限制事故紀錄；955 篇停了約 4 分 47 秒，佔整步一半以上，
+    //   而總部私有 repo 的 Actions 免費額度 12 月預估會不夠。官方速率規則是「每 24 小時 4800×曝光數」次
+    //   （developers.facebook.com/docs/threads/overview，Rate limiting 節，2026-12-05 讀），沒有每秒限制的說法。
+    //   失敗處理不變：單篇失敗沿用上一份數值並計數，失敗超過一半不寫檔、結束碼 1（下方 3b）。
+    //   要恢復停頓：在下面 console.log 那行之後加回 `await sleep(1500);`。
     if ((i + 1) % 5 === 0) {
       console.log(`   ${i + 1}/${threads.length} 篇已處理...`);
-      await sleep(1500); // 避免速率限制
     }
   }
 
