@@ -2967,16 +2967,29 @@
       }
     ],
     "scheduled_at": "2026-12-05T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-11-26T13:06:02+08:00",
-    "published_at": null,
+    "published_at": "2026-12-05T11:03:56.011180+08:00",
     "error": null,
     "title": "明年目標寫得越漂亮，年底可能越難交代",
     "approved_hash": "8474a088fc6899c708a0c68ad0ec568b17c17aa61b39bc92c4c9115c6d22d3dc",
     "approved_at": "2026-12-04T09:26:06+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-05-Threads-年度目標.md",
-    "lease_acquired_at": "2026-12-05T11:00:00.394655+08:00"
+    "post_ids": [
+      "18083824634754622",
+      "17955250023053508",
+      "17890482306501622",
+      "17960342316293565",
+      "17938173888143666",
+      "18018706031988829"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgjQ26hG8q5",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgjQ26hG8q5"
+    }
   },
   {
     "id": "ea108880-3d71-4e4c-b0ad-545e91e9c553",
