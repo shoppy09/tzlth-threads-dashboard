@@ -3024,16 +3024,27 @@
       }
     ],
     "scheduled_at": "2026-12-06T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T14:56:29+08:00",
-    "published_at": null,
+    "published_at": "2026-12-06T19:02:35.633841+08:00",
     "error": null,
     "title": "主管別再把「謝謝、辛苦了」掛在嘴邊",
     "approved_hash": "7f9b3f39d15a0d22216c425c84506011f05de37e53694462ab9b55b2e0b0ed5d",
     "approved_at": "2026-12-02T14:56:29+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-06-FB-謝謝辛苦了.md",
-    "lease_acquired_at": "2026-12-06T19:00:00.339490+08:00"
+    "post_ids": [
+      "18118640938841175",
+      "18646536352046065",
+      "17919493671520024",
+      "17992372823875264"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgmslY6m8u8",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgmslY6m8u8"
+    }
   },
   {
     "id": "bbef715a-df3d-4d1f-a646-c2fb5200dcf6",
