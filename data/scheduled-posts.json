@@ -3232,16 +3232,29 @@
       }
     ],
     "scheduled_at": "2026-12-06T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T22:15:05+08:00",
-    "published_at": null,
+    "published_at": "2026-12-06T11:04:04.484848+08:00",
     "error": null,
     "title": "AI 幫他省下時間，也讓他慢慢變成組裡的局外人",
     "approved_hash": "67af287d4ff56c99e8a2290526dccd9e3ebe2be9953f97391fbeb15235598643",
     "approved_at": "2026-12-04T09:26:06+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-06-Threads-AI省下時間變局外人.md",
-    "lease_acquired_at": "2026-12-06T11:00:00.344574+08:00"
+    "post_ids": [
+      "18131015242681186",
+      "17974260296961681",
+      "18101169821655800",
+      "17968540488210589",
+      "18114439955197569",
+      "18089900714320190"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dgl1p2Yjfid",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dgl1p2Yjfid"
+    }
   },
   {
     "id": "154d362f-e56c-4dd3-99db-b65a80bcf983",
