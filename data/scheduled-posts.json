@@ -3232,7 +3232,7 @@
       }
     ],
     "scheduled_at": "2026-12-06T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-02T22:15:05+08:00",
     "published_at": null,
     "error": null,
@@ -3240,7 +3240,8 @@
     "approved_hash": "67af287d4ff56c99e8a2290526dccd9e3ebe2be9953f97391fbeb15235598643",
     "approved_at": "2026-12-04T09:26:06+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-06-Threads-AI省下時間變局外人.md"
+    "source_draft": "2026-12-06-Threads-AI省下時間變局外人.md",
+    "lease_acquired_at": "2026-12-06T11:00:00.344574+08:00"
   },
   {
     "id": "154d362f-e56c-4dd3-99db-b65a80bcf983",
