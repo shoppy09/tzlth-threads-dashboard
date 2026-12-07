@@ -2879,16 +2879,29 @@
       }
     ],
     "scheduled_at": "2026-12-07T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T22:15:05+08:00",
-    "published_at": null,
+    "published_at": "2026-12-07T11:03:55.299115+08:00",
     "error": null,
     "title": "朋友說年終領了四個月，你算完自己的先別急著不平",
     "approved_hash": "b0158fafe7029379ce0e905ffcd26fab7061ce2e8b41e6e7bd0b27fdd19c4397",
     "approved_at": "2026-12-02T22:15:05+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-07-Threads-年終比較.md",
-    "lease_acquired_at": "2026-12-07T11:00:00.324372+08:00"
+    "post_ids": [
+      "18115529621624298",
+      "18040398023909837",
+      "18129724702919550",
+      "18129758536852453",
+      "18103895858080960",
+      "18102173105400303"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dgoact5FBwT",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dgoact5FBwT"
+    }
   },
   {
     "id": "f66d8d66-1004-416f-b346-8be2d3f07bb4",
