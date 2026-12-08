@@ -2684,16 +2684,26 @@
       }
     ],
     "scheduled_at": "2026-12-08T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T14:56:29+08:00",
-    "published_at": null,
+    "published_at": "2026-12-08T19:01:59.229524+08:00",
     "error": null,
     "title": "權力從來不講感情，它只看你還值不值得留著",
     "approved_hash": "1bfaa17080d5f82df57d12ef8ce35a9858bc5a5795c69f8b85416d2f90d376e6",
     "approved_at": "2026-12-02T14:56:29+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-08-FB-權力不講感情.md",
-    "lease_acquired_at": "2026-12-08T19:00:00.237983+08:00"
+    "post_ids": [
+      "18039366584899725",
+      "18040725098893669",
+      "18152805781564276"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dgr2LMam91B",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dgr2LMam91B"
+    }
   },
   {
     "id": "0dba073a-5013-4ec8-b4d0-a27816758d49",
