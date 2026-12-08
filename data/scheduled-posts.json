@@ -2936,7 +2936,7 @@
       }
     ],
     "scheduled_at": "2026-12-08T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-02T22:15:05+08:00",
     "published_at": null,
     "error": null,
@@ -2944,7 +2944,8 @@
     "approved_hash": "be461b919481f1f7990e88d35d3631fbbfbdde73e6d5a0528c4ae363b1868646",
     "approved_at": "2026-12-02T22:15:05+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-08-Threads-幫我弄一下先問四件事.md"
+    "source_draft": "2026-12-08-Threads-幫我弄一下先問四件事.md",
+    "lease_acquired_at": "2026-12-08T11:00:00.720222+08:00"
   },
   {
     "id": "dbd7e7f4-7041-45aa-9fc8-81bcc0dd3903",
