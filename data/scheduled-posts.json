@@ -2581,16 +2581,26 @@
       }
     ],
     "scheduled_at": "2026-12-09T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T14:56:29+08:00",
-    "published_at": null,
+    "published_at": "2026-12-09T19:02:02.082910+08:00",
     "error": null,
     "title": "淘汰績效墊底的員工，組織就會越來越強？",
     "approved_hash": "96e30088930038b57d6436add4714d82598e12d9cbf16a9445214ce4b18cb81d",
     "approved_at": "2026-12-02T14:56:29+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-09-FB-淘汰墊底組織更強.md",
-    "lease_acquired_at": "2026-12-09T19:00:00.335535+08:00"
+    "post_ids": [
+      "18022940801991826",
+      "17961537465268920",
+      "17915515635588682"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dgua-OFiTlC",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dgua-OFiTlC"
+    }
   },
   {
     "id": "88fa0c44-7022-4920-96e2-dd1417618c46",
