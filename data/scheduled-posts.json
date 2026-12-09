@@ -2911,16 +2911,29 @@
       }
     ],
     "scheduled_at": "2026-12-09T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T22:15:05+08:00",
-    "published_at": null,
+    "published_at": "2026-12-09T11:03:57.263753+08:00",
     "error": null,
     "title": "犯錯一次之後每件事都檢查三遍，三個月後她成了最慢的人",
     "approved_hash": "652b10877d8aa7251728e73d8bb1e223529c2db4ff227c3560e41b3f73361a3c",
     "approved_at": "2026-12-02T22:15:05+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-09-Threads-犯錯後檢查三遍.md",
-    "lease_acquired_at": "2026-12-09T11:00:00.427291+08:00"
+    "post_ids": [
+      "18352691347285953",
+      "18446734975182972",
+      "17905973034386216",
+      "18121046939351115",
+      "18142280536728744",
+      "18091900604298650"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgtkCmmDL2S",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgtkCmmDL2S"
+    }
   },
   {
     "id": "a185dff4-0c12-49a7-84da-49ac20423b5f",
