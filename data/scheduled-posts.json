@@ -2527,7 +2527,7 @@
       }
     ],
     "scheduled_at": "2026-12-10T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-02T14:56:29+08:00",
     "published_at": null,
     "error": null,
@@ -2535,7 +2535,8 @@
     "approved_hash": "3ee167b866a6d080b93aaf4db603ae7346ea8510ce7c500450f0a47da060ea6c",
     "approved_at": "2026-12-02T14:56:29+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-10-FB-薪水不是唯一理由.md"
+    "source_draft": "2026-12-10-FB-薪水不是唯一理由.md",
+    "lease_acquired_at": "2026-12-10T19:00:00.217955+08:00"
   },
   {
     "id": "0ea51398-be6e-48f1-ba3b-436d2571cacd",
