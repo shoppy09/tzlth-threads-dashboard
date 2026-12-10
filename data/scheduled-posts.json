@@ -2922,16 +2922,29 @@
       }
     ],
     "scheduled_at": "2026-12-10T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T22:15:05+08:00",
-    "published_at": null,
+    "published_at": "2026-12-10T11:03:56.751867+08:00",
     "error": null,
     "title": "公司換了新系統，最放不下舊報表的往往是最熟的人",
     "approved_hash": "59401380de763cc0982712acf6617adde396367f01a8033ccead12159322f6e3",
     "approved_at": "2026-12-04T09:26:06+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-10-Threads-放不下舊報表.md",
-    "lease_acquired_at": "2026-12-10T11:00:00.562394+08:00"
+    "post_ids": [
+      "18149834929507626",
+      "17917762806561288",
+      "17909768910350886",
+      "18029662448945903",
+      "18137485345706282",
+      "18176227684479289"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgwI1aDm4yA",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgwI1aDm4yA"
+    }
   },
   {
     "id": "b981a1c1-b695-4053-bea0-009cdb6755be",
