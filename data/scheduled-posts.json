@@ -2527,16 +2527,26 @@
       }
     ],
     "scheduled_at": "2026-12-10T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T14:56:29+08:00",
-    "published_at": null,
+    "published_at": "2026-12-10T19:02:04.127603+08:00",
     "error": null,
     "title": "薪水已經不是優秀員工留在公司的唯一理由",
     "approved_hash": "3ee167b866a6d080b93aaf4db603ae7346ea8510ce7c500450f0a47da060ea6c",
     "approved_at": "2026-12-02T14:56:29+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-10-FB-薪水不是唯一理由.md",
-    "lease_acquired_at": "2026-12-10T19:00:00.217955+08:00"
+    "post_ids": [
+      "18085622495344367",
+      "18027573560930012",
+      "17990257676892164"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dgw_xBrkU2d",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dgw_xBrkU2d"
+    }
   },
   {
     "id": "0ea51398-be6e-48f1-ba3b-436d2571cacd",
