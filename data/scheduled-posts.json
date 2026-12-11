@@ -2532,16 +2532,26 @@
       }
     ],
     "scheduled_at": "2026-12-11T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T14:56:29+08:00",
-    "published_at": null,
+    "published_at": "2026-12-11T19:02:04.387007+08:00",
     "error": null,
     "title": "機會送上門卻不敢接，卡住你的常常不是能力",
     "approved_hash": "8bd35f9b0eb7a9f7dba86475963c0ba2aaf0e13325a70d2adde869ae0c8cb08d",
     "approved_at": "2026-12-02T14:56:29+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-11-FB-機會送上門不敢接.md",
-    "lease_acquired_at": "2026-12-11T19:00:00.453997+08:00"
+    "post_ids": [
+      "18171032737542362",
+      "18652047481061288",
+      "18591047059072954"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgzkkA0ltwD",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DgzkkA0ltwD"
+    }
   },
   {
     "id": "15804569-3d75-4a96-872d-d2901326f7df",
