@@ -2848,7 +2848,7 @@
       }
     ],
     "scheduled_at": "2026-12-11T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-02T22:15:05+08:00",
     "published_at": null,
     "error": null,
@@ -2856,7 +2856,8 @@
     "approved_hash": "4c154286036359e3a673312b0ae5fabc68f60dba75b8c1d90c798840029b7eaa",
     "approved_at": "2026-12-02T22:15:05+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-11-Threads-顧問觀察方向太多.md"
+    "source_draft": "2026-12-11-Threads-顧問觀察方向太多.md",
+    "lease_acquired_at": "2026-12-11T11:00:00.187119+08:00"
   },
   {
     "id": "ed1e2eca-fac4-4951-8007-eab1f14e7863",
