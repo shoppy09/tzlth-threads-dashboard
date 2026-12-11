@@ -2532,7 +2532,7 @@
       }
     ],
     "scheduled_at": "2026-12-11T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-02T14:56:29+08:00",
     "published_at": null,
     "error": null,
@@ -2540,7 +2540,8 @@
     "approved_hash": "8bd35f9b0eb7a9f7dba86475963c0ba2aaf0e13325a70d2adde869ae0c8cb08d",
     "approved_at": "2026-12-02T14:56:29+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-11-FB-機會送上門不敢接.md"
+    "source_draft": "2026-12-11-FB-機會送上門不敢接.md",
+    "lease_acquired_at": "2026-12-11T19:00:00.453997+08:00"
   },
   {
     "id": "15804569-3d75-4a96-872d-d2901326f7df",
