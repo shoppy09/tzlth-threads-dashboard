@@ -2856,7 +2856,7 @@
       }
     ],
     "scheduled_at": "2026-12-12T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-02T22:15:05+08:00",
     "published_at": null,
     "error": null,
@@ -2864,7 +2864,8 @@
     "approved_hash": "dc22de29c39e222ed42d15cdfe7c5a2cbb17e0589f7552368d773f37099a011d",
     "approved_at": "2026-12-04T09:26:06+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-12-Threads-前輩看不起新人.md"
+    "source_draft": "2026-12-12-Threads-前輩看不起新人.md",
+    "lease_acquired_at": "2026-12-12T11:00:00.609884+08:00"
   },
   {
     "id": "8ab130e7-0614-4311-8175-e408352b162d",
