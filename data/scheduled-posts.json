@@ -2429,16 +2429,26 @@
       }
     ],
     "scheduled_at": "2026-12-12T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T14:56:29+08:00",
-    "published_at": null,
+    "published_at": "2026-12-12T19:02:03.147682+08:00",
     "error": null,
     "title": "部屬提離職之後，主管能好好地跟他說再見嗎？",
     "approved_hash": "0fb3167e3f87cd8badd9a813a7f7a94a91515d7e68dcb62126146994d012deaa",
     "approved_at": "2026-12-02T14:56:29+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-12-FB-提離職之後好好說再見.md",
-    "lease_acquired_at": "2026-12-12T19:00:00.347548+08:00"
+    "post_ids": [
+      "18076032941792228",
+      "17914916139576750",
+      "18107296610370296"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dg2JWrDHKuz",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dg2JWrDHKuz"
+    }
   },
   {
     "id": "c65e0ac8-4544-4c25-918f-047c16b87e6b",
