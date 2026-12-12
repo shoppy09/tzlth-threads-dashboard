@@ -2429,7 +2429,7 @@
       }
     ],
     "scheduled_at": "2026-12-12T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-02T14:56:29+08:00",
     "published_at": null,
     "error": null,
@@ -2437,7 +2437,8 @@
     "approved_hash": "0fb3167e3f87cd8badd9a813a7f7a94a91515d7e68dcb62126146994d012deaa",
     "approved_at": "2026-12-02T14:56:29+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-12-FB-提離職之後好好說再見.md"
+    "source_draft": "2026-12-12-FB-提離職之後好好說再見.md",
+    "lease_acquired_at": "2026-12-12T19:00:00.347548+08:00"
   },
   {
     "id": "c65e0ac8-4544-4c25-918f-047c16b87e6b",
