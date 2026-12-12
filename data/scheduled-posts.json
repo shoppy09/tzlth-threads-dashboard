@@ -2856,16 +2856,29 @@
       }
     ],
     "scheduled_at": "2026-12-12T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-02T22:15:05+08:00",
-    "published_at": null,
+    "published_at": "2026-12-12T11:04:00.341838+08:00",
     "error": null,
     "title": "總覺得前輩看不起新人，先分清那是他的想法還是你的猜測",
     "approved_hash": "dc22de29c39e222ed42d15cdfe7c5a2cbb17e0589f7552368d773f37099a011d",
     "approved_at": "2026-12-04T09:26:06+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-12-Threads-前輩看不起新人.md",
-    "lease_acquired_at": "2026-12-12T11:00:00.609884+08:00"
+    "post_ids": [
+      "18038983748908728",
+      "18419189506093204",
+      "18141390019730932",
+      "18133843708698102",
+      "18351534499250778",
+      "18145682308621097"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dg1SbLIHJg0",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dg1SbLIHJg0"
+    }
   },
   {
     "id": "8ab130e7-0614-4311-8175-e408352b162d",
