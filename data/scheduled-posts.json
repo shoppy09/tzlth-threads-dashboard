@@ -2736,16 +2736,28 @@
       }
     ],
     "scheduled_at": "2026-12-13T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-10T14:02:55+08:00",
-    "published_at": null,
+    "published_at": "2026-12-13T19:03:29.883075+08:00",
     "error": null,
     "title": "關係好的、能力強的，新主管會重用誰？",
     "approved_hash": "e378d90b370bb8e3e3d0e077e17685de2114c20dcb43a8b7c72f28232acce653",
     "approved_at": "2026-12-10T14:02:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-13-FB-新主管重用誰.md",
-    "lease_acquired_at": "2026-12-13T19:00:00.426412+08:00"
+    "post_ids": [
+      "18122924864120757",
+      "18125229068001956",
+      "18031915214871259",
+      "17999401238891927",
+      "18137913331690190"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dg4uJmCkQba",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dg4uJmCkQba"
+    }
   },
   {
     "id": "4ba7f010-eb63-48cc-a880-e3064d9b9130",
