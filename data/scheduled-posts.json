@@ -3061,7 +3061,7 @@
       }
     ],
     "scheduled_at": "2026-12-13T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-11T14:01:56+08:00",
     "published_at": null,
     "error": null,
@@ -3069,7 +3069,8 @@
     "approved_hash": "1461b16382a947f2c8f25c0ee203654ae6d0a084a674de0424307692e5344be5",
     "approved_at": "2026-12-11T14:01:56+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-13-Threads-答不出來的數字.md"
+    "source_draft": "2026-12-13-Threads-答不出來的數字.md",
+    "lease_acquired_at": "2026-12-13T11:00:00.295665+08:00"
   },
   {
     "id": "c484a337-0a40-4f37-ac78-40048828ebc0",
