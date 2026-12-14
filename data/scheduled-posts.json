@@ -2742,7 +2742,7 @@
       }
     ],
     "scheduled_at": "2026-12-14T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-10T14:02:55+08:00",
     "published_at": null,
     "error": null,
@@ -2750,7 +2750,8 @@
     "approved_hash": "94e8a3c04ba93a66ff3b593df795fabba57a0382df96adf2ed7a816b54345734",
     "approved_at": "2026-12-10T22:34:54+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-14-FB-AI讓工作更多.md"
+    "source_draft": "2026-12-14-FB-AI讓工作更多.md",
+    "lease_acquired_at": "2026-12-14T19:00:00.374787+08:00"
   },
   {
     "id": "0124ca30-b988-4881-a25f-2d98eebcf73b",
