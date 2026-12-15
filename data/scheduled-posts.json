@@ -2688,16 +2688,27 @@
       }
     ],
     "scheduled_at": "2026-12-15T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-10T14:02:55+08:00",
-    "published_at": null,
+    "published_at": "2026-12-15T19:02:39.911128+08:00",
     "error": null,
     "title": "寧願當基層也不要當主管，不是員工沒有上進心，是公司制度有問題",
     "approved_hash": "90d563c8e38d469a96691ac06bcf38a6df282566d5a4d646c05c58022a5af4d1",
     "approved_at": "2026-12-10T14:02:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-15-FB-寧願當基層不當主管.md",
-    "lease_acquired_at": "2026-12-15T19:00:00.360251+08:00"
+    "post_ids": [
+      "18663521272028812",
+      "18122657188801503",
+      "17970579237230974",
+      "18084131099753821"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dg93vURlvxe",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dg93vURlvxe"
+    }
   },
   {
     "id": "a2556fbd-1a63-4fbc-81ec-2a21acada205",
