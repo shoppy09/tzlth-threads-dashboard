@@ -2971,16 +2971,31 @@
       }
     ],
     "scheduled_at": "2026-12-16T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-11T14:01:56+08:00",
-    "published_at": null,
+    "published_at": "2026-12-16T11:04:40.307063+08:00",
     "error": null,
     "title": "跳槽到更大的公司半年，表現反而掉了",
     "approved_hash": "d74c94d48a4ff5ee3745e99a7644dfef4e41d6f460a2daae74791e691a8b8df7",
     "approved_at": "2026-12-11T14:01:56+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-16-Threads-跳槽表現掉了.md",
-    "lease_acquired_at": "2026-12-16T11:00:00.684298+08:00"
+    "post_ids": [
+      "18118520351138374",
+      "18074232632796146",
+      "18103149056540384",
+      "18104894327560637",
+      "18140162599746111",
+      "18383129632242679",
+      "17926063362533608"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dg_lmo2mkpX",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dg_lmo2mkpX"
+    },
+    "resume": null
   },
   {
     "id": "d3ab5213-830e-48df-a46c-77aa01cb5efb",
