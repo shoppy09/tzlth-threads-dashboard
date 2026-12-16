@@ -2580,7 +2580,7 @@
       }
     ],
     "scheduled_at": "2026-12-16T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-10T14:02:55+08:00",
     "published_at": null,
     "error": null,
@@ -2588,7 +2588,8 @@
     "approved_hash": "f07d22da0306f48fbab67741c6dc8199384cf5d5f84f9a759963e23a6cc322c3",
     "approved_at": "2026-12-10T14:02:55+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-16-FB-履歷被當AI寫.md"
+    "source_draft": "2026-12-16-FB-履歷被當AI寫.md",
+    "lease_acquired_at": "2026-12-16T19:00:00.423763+08:00"
   },
   {
     "id": "b2942f76-e70d-4a56-bcdf-f51f8306e1a5",
