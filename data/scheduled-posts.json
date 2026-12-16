@@ -2580,16 +2580,28 @@
       }
     ],
     "scheduled_at": "2026-12-16T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-10T14:02:55+08:00",
-    "published_at": null,
+    "published_at": "2026-12-16T19:02:39.280663+08:00",
     "error": null,
     "title": "履歷被當成 AI 寫的，問題常常不在你有沒有用 AI",
     "approved_hash": "f07d22da0306f48fbab67741c6dc8199384cf5d5f84f9a759963e23a6cc322c3",
     "approved_at": "2026-12-10T14:02:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-16-FB-履歷被當AI寫.md",
-    "lease_acquired_at": "2026-12-16T19:00:00.423763+08:00"
+    "post_ids": [
+      "18143635543639379",
+      "17882630175567464",
+      "17919826431499825",
+      "18084104645755729"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhAciQuFkVT",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhAciQuFkVT"
+    },
+    "resume": null
   },
   {
     "id": "b2942f76-e70d-4a56-bcdf-f51f8306e1a5",
