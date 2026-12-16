@@ -24,6 +24,9 @@ State machine（沿用 2026-10-18 B38）：
   pending → cancelled（Tim 在看板取消；或發前發現已手動發過）
   in_progress 逾時 → failed（不自動重發：可能已發出，交給人確認）
   發到一半失敗 → partially_published，不自動重試（重試會重複發前幾格），推 LINE 附已發格數
+  2026-12-16（HQ tasks L125，6C）：送出出錯先查容器狀態（PUBLISHED 再送一次拿回原編號、FINISHED 再送一次）；
+    查不出 或 超過整次預算 RUN_BUDGET_S → in_progress → pending＋resume｛cell, cid｝＋post_ids，補發那次先確認那一格再接著發；
+    晚超過 2 小時仍帶 resume → partially_published／failed，通知寫「不確定，請確認，不要直接重發」
 """
 
 import json
@@ -64,10 +67,41 @@ TRANSIENT_STATUSES = {502, 503, 504}
 CONTAINER_WAIT_S = 30     # Meta 官方建議建立容器後平均等 30 秒再發布
 CONTAINER_POLL_S = 10     # 30 秒後還在 IN_PROGRESS：每 10 秒再查（HQ 2026-11-06 L2）
 CONTAINER_MAX_WAIT_S = 120  # 單格最多等 2 分鐘；租約 LEASE_TIMEOUT_MINUTES＝20 分鐘要容得下 6 格
+# 2026-12-16（HQ tasks L125，6C 查照差異版第 4 版，Tim「按照你的建議，執行」）：送出出錯≠沒發出。
+#   官方 troubleshooting 頁（查證 2026-12-16）：容器 status 有 PUBLISHED；對已 PUBLISHED 的容器再送 threads_publish
+#   不會重發、會回原貼文編號；送出沒回編號時建議每分鐘查一次狀態、最多 5 分鐘。
+CREATE_RETRY_WAITS = (30, 60)   # 建容器不會發文 ⇒ 5xx／連線錯／逾時可安全重試
+CONFIRM_POLL_S = 60             # 送出出錯後查容器狀態的間隔（官方：每分鐘一次）
+CONFIRM_MAX_CHECKS = 5          # 最多 5 次（官方：不超過 5 分鐘）
+RUN_BUDGET_S = 16 * 60          # 整次執行的重試與確認預算：工作時限 25 分（publish-scheduled.yml）
+                                #   − 10:57 起等到 11:00 的 3 分 − 預算到期後最後一格最多約 4～5 分 − 收尾
 NOTES = []                # 本次要推給 Tim 的異常（最後一次合併推）
 SUMMARY = []              # 寫進 Actions 摘要（公開 repo：只寫標題與結果，不寫全文以外的東西）
 
 _USER_ID_CACHE = None
+_RUN_T0 = time.monotonic()
+
+
+def elapsed():
+    return time.monotonic() - _RUN_T0
+
+
+def over_budget():
+    return elapsed() > RUN_BUDGET_S
+
+
+class Uncertain(Exception):
+    """送出出錯、查不出這一格有沒有發出。cid＝那一格的容器編號（24 小時內可再查）。"""
+    def __init__(self, msg, cid=None):
+        super().__init__(msg)
+        self.cid = cid
+
+
+def is_transient(e):
+    """5xx、連線錯、逾時＝可重試；4xx＝內容或權限問題，重試沒用。"""
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code >= 500
+    return isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError, OSError))
 
 
 def note(msg):
@@ -222,7 +256,16 @@ def create_container(text, reply_to=None):
     params = {'text': text, 'media_type': 'TEXT'}
     if reply_to:
         params['reply_to_id'] = reply_to
-    c = threads_post(f'/{get_user_id()}/threads', params)
+    for i, wait in enumerate((0,) + CREATE_RETRY_WAITS):
+        if wait:
+            print(f'  建立容器出錯，{wait} 秒後重試（第 {i} 次）', flush=True)
+            time.sleep(wait)
+        try:
+            c = threads_post(f'/{get_user_id()}/threads', params)
+            break
+        except Exception as e:  # noqa: BLE001
+            if not is_transient(e) or i == len(CREATE_RETRY_WAITS) or over_budget():
+                raise
     if 'id' not in c:
         raise RuntimeError(f'container failed: {c}')
     return c['id']
@@ -242,7 +285,7 @@ def wait_container(cid):
     可查 status；這裡先等 30 秒再查，IN_PROGRESS 每 CONTAINER_POLL_S 秒再查，最多等到 CONTAINER_MAX_WAIT_S）。
     ERROR／EXPIRED／PUBLISHED → 不發布、丟例外（由呼叫端記成該格失敗，與既有「發到一半不重試」一致）。
     讀不到狀態（API 沒回 status 或連線錯）→ 照舊直接發布：不讓查狀態這一步變成新的失敗點。
-    租約 20 分鐘：6 格 × (120＋2) 秒＝12.2 分鐘，仍在租約內。"""
+    時間上限看整次預算 RUN_BUDGET_S（2026-12-16：佇列最多到 7 格、程式上限 10 格，舊的「6 格在租約內」算式已不成立）。"""
     time.sleep(CONTAINER_WAIT_S)
     st, err = poll_status(cid, CONTAINER_WAIT_S)
     if st == 'FINISHED':
@@ -264,12 +307,44 @@ def poll_status(cid, waited=0):
         waited += CONTAINER_POLL_S
 
 
-def publish_container(cid):
-    wait_container(cid)
+def send_publish(cid):
     r = threads_post(f'/{get_user_id()}/threads_publish', {'creation_id': cid})
     if 'id' not in r:
         raise RuntimeError(f'publish failed: {r}')
     return r['id']
+
+
+def publish_container(cid):
+    wait_container(cid)
+    try:
+        return send_publish(cid)
+    except Exception as e:  # noqa: BLE001
+        print(f'  送出出錯（{str(e)[:80]}）→ 查容器狀態確認有沒有發出', flush=True)
+        return confirm_publish(cid, e)
+
+
+def confirm_publish(cid, first_err):
+    """送出出錯後確認（官方：每分鐘查一次、最多 5 分鐘）。回傳貼文編號；確定沒發出丟 RuntimeError；查不出丟 Uncertain。
+    PUBLISHED → 同一個容器再送一次只回原編號（官方）；FINISHED → 還沒發出，再送一次；ERROR／EXPIRED → 沒發出。"""
+    for _ in range(CONFIRM_MAX_CHECKS):
+        if over_budget():
+            break
+        time.sleep(CONFIRM_POLL_S)
+        st, _err = container_status(cid)
+        if st in ('ERROR', 'EXPIRED'):
+            raise RuntimeError(f'container {st} after publish error: {str(first_err)[:80]}')
+        if st not in ('PUBLISHED', 'FINISHED'):
+            continue                      # 讀不到或 IN_PROGRESS：下一分鐘再查
+        try:
+            return send_publish(cid)
+        except Exception as e2:  # noqa: BLE001
+            st2, _ = container_status(cid)
+            if st == 'FINISHED' and st2 == 'FINISHED':
+                raise RuntimeError(f'publish failed twice, container still FINISHED（沒發出）: {str(e2)[:80]}')
+            if st2 in ('ERROR', 'EXPIRED'):
+                raise RuntimeError(f'container {st2} after publish retry: {str(e2)[:80]}')
+            raise Uncertain(f'container {st2 or st}, post id unknown: {str(e2)[:80]}', cid)
+    raise Uncertain(f'publish error, status unconfirmed: {str(first_err)[:80]}', cid)
 
 
 def publish_single_post(content, reply_text=None):
@@ -285,18 +360,50 @@ def publish_single_post(content, reply_text=None):
     return post_id, reply_error
 
 
-def publish_thread(cells):
-    """回傳 (已發的編號列表, error_or_None)。發到一半失敗不重試。"""
-    ids = []
-    for c in cells:
+def publish_thread(cells, ids=None):
+    """回傳 (已發的編號列表, error_or_None, resume_or_None)。
+    ids＝上一次已發出的格（接手時帶入）。確定失敗不重試（error）；查不出有沒有發出、或超過整次預算 → resume
+    （{'cell': 第幾格, 'cid': 容器編號或 None}，由呼叫端改回 pending，下一次先確認那一格再接著發）。"""
+    ids = list(ids or [])
+    for c in cells[len(ids):]:
+        n = len(ids) + 1
+        if over_budget():
+            return ids, f'cell_{n}_not_started: run budget', {'cell': n, 'cid': None}
         try:
             pid = publish_container(create_container(c, reply_to=ids[-1] if ids else None))
             ids.append(pid)
             print(f'  Published cell {len(ids)}: {pid}', flush=True)
+        except Uncertain as e:
+            return ids, f'cell_{n}_uncertain: {e}', {'cell': n, 'cid': e.cid}
         except Exception as e:  # noqa: BLE001
-            return ids, f'cell_{len(ids) + 1}_failed: {e}'
+            return ids, f'cell_{n}_failed: {e}', None
         time.sleep(2)
-    return ids, None
+    return ids, None, None
+
+
+def resolve_resume(entry, cells, now):
+    """接手上一次不確定的那一格。回傳 (已發編號, None) 或 (None, 判斷不了的原因)。"""
+    r = entry.get('resume') or {}
+    ids = list(entry.get('post_ids') or [])
+    cid = r.get('cid')
+    if cid:
+        st, _ = container_status(cid)
+        if st in ('PUBLISHED', 'FINISHED'):
+            try:
+                ids.append(send_publish(cid))        # PUBLISHED：回原編號；FINISHED：這次才發出
+                return ids, None
+            except Exception as e:  # noqa: BLE001
+                return None, f'第 {len(ids) + 1} 格容器 {st}，再送仍出錯：{str(e)[:60]}'
+        if st in ('ERROR', 'EXPIRED'):
+            return ids, None                          # 那一格沒發出，從那一格重建
+        if not ids:                                   # 讀不到狀態：第 1 格才有首行可查
+            try:
+                dup = pc.already_posted(cells[0], THREADS_TOKEN, now)
+            except Exception as e:  # noqa: BLE001
+                return None, f'容器狀態讀不到、查首行也出錯：{str(e)[:60]}'
+            return ([dup['id']] if dup else ids), None
+        return None, f'第 {len(ids) + 1} 格容器狀態讀不到'
+    return ids, None                                  # 預算到期停下：那一格還沒開始，從那一格發
 
 
 # ── 租約與狀態（live 才會呼叫）────────────────────────────────────────────────
@@ -448,6 +555,15 @@ def run_publish():
     posts = [e for e in posts if keep(e)]
     ready, late, deferred = pc.classify_due(posts, now)
     for e, why in late:
+        if e.get('resume'):
+            # 上一次有一格不確定或停在預算：可能已發出一部分 ⇒ 不能寫「不發」（2026-12-16 6C）
+            got = len(e.get('post_ids') or [])
+            msg = (f'Threads 排程 {label(e)} 上次第 {e["resume"].get("cell")} 格不確定有沒有發出，已晚超過 '
+                   f'{pc.LATE_MAX_MINUTES // 60} 小時不再接手。已確定發出 {got} 格，請到 Threads 確認，不要直接重發')
+            note(msg)
+            if entry_mode(e) == 'live':
+                update_entry(e['id'], 'partially_published' if got else 'failed', error=msg)
+            continue
         msg = f'Threads 排程 {label(e)} 已晚超過 {pc.LATE_MAX_MINUTES // 60} 小時，不發（{why}）'
         note(msg)
         if entry_mode(e) == 'live':
@@ -473,11 +589,18 @@ def run_publish():
         if entry_mode(entry) != 'live':
             run_publish_dry(entry, cells, now)
             continue
-        dup = pc.already_posted(cells[0], THREADS_TOKEN, now)
-        if dup:
-            update_entry(entry['id'], 'cancelled', error=f'already_posted: {dup.get("permalink", "")}')
-            note(f'Threads 排程 {label(entry)} 近 48 小時已有首行相同的貼文，不重發')
-            continue
+        resuming = bool(entry.get('resume'))
+        if not resuming:
+            try:
+                dup = pc.already_posted(cells[0], THREADS_TOKEN, now)
+            except Exception as e:  # noqa: BLE001
+                # 查不了近 48 小時有沒有發過 ⇒ 不發、保持 pending（補發那次會再試；2026-12-16 6C）
+                note(f'Threads 排程 {label(entry)} 發前查不了近 48 小時的貼文（{str(e)[:60]}），這次先不發，補發那次會再試')
+                continue
+            if dup:
+                update_entry(entry['id'], 'cancelled', error=f'already_posted: {dup.get("permalink", "")}')
+                note(f'Threads 排程 {label(entry)} 近 48 小時已有首行相同的貼文，不重發')
+                continue
         wait = (pc.parse_ts(entry['scheduled_at']) - now_tw()).total_seconds()
         if wait > 0:
             print(f'  等到排程時間：{int(wait)} 秒', flush=True)
@@ -485,21 +608,37 @@ def run_publish():
         if not acquire_lease(entry['id']):        # 等待期間 Tim 取消 → 拿不到租約 → 不發
             summary('- 拿不到租約（已取消或已被處理），不發')
             continue
-        ids, err = publish_thread(cells)
+        start_ids = []
+        if resuming:
+            start_ids, why = resolve_resume(entry, cells, now)
+            if start_ids is None:
+                got = len(entry.get('post_ids') or [])
+                msg = f'Threads {label(entry)} 接手確認失敗：{why}。已確定發出 {got} 格，請到 Threads 確認，不要直接重發'
+                update_entry(entry['id'], 'partially_published' if got else 'failed', error=msg, resume=None)
+                note(msg)
+                continue
+            summary(f'- 接手上次不確定的那則：已確認發出 {len(start_ids)} 格，接著發剩下的')
+        ids, err, resume = publish_thread(cells, start_ids)
+        if resume:
+            update_entry(entry['id'], 'pending', post_ids=ids, error=err, resume=resume)
+            what = '這次執行時間用完' if resume.get('cid') is None else '送出時出錯、查不出有沒有發出'
+            note(f'Threads {label(entry)} 第 {resume["cell"]} 格{what}（已確定發出 {len(ids)} 格）。'
+                 f'先不要手動發，補發那次會先確認再接著發')
+            continue
         if err is None:
             rb = pc.readback(ids, cells, THREADS_TOKEN)
-            update_entry(entry['id'], 'published', post_ids=ids, permalink=rb['permalink'], readback=rb)
+            update_entry(entry['id'], 'published', post_ids=ids, permalink=rb['permalink'], readback=rb, resume=None)
             summary(f'- ✅ 已發 {len(ids)} 格：{rb["permalink"]}｜讀回{"一致" if rb["ok"] else "不一致：" + str(rb["mismatch"])}')
             if not rb['ok']:
                 note(f'Threads {label(entry)} 已發出，但讀回第 {rb["mismatch"]} 格和核准版不同，請看一下')
         elif ids:
-            update_entry(entry['id'], 'partially_published', post_ids=ids, published_count=len(ids),
+            update_entry(entry['id'], 'partially_published', post_ids=ids, published_count=len(ids), resume=None,
                          total_count=len(cells), error=err)
             note(f'Threads {label(entry)} 只發出 {len(ids)}/{len(cells)} 格就失敗（不自動重試，避免重複）。'
                  f'請在 App 手動接上剩下的格，或刪掉重發')
         else:
-            update_entry(entry['id'], 'failed', error=err)
-            note(f'Threads {label(entry)} 第 1 格就發布失敗，沒有發出任何內容：{err[:80]}')
+            update_entry(entry['id'], 'failed', error=err, resume=None)
+            note(f'Threads {label(entry)} 第 1 格發布失敗，已確認沒有發出任何內容：{err[:80]}')
     if any_live():
         cleanup_old_records()
 
@@ -548,7 +687,9 @@ def run_compare():
         if entry_mode(e) == 'live':
             if e.get('status') == 'pending':
                 ok, st, _ = dispatch(PUBLISH_WORKFLOW, {'task': 'publish'})
-                if ok:
+                if ok and e.get('resume'):
+                    note(f'Threads {label(e)} {slot} 上次第 {e["resume"].get("cell")} 格不確定，現在先確認再接著發（請之後看一下）')
+                elif ok:
                     note(f'Threads {label(e)} {slot} 沒發出，現在補發一次（請之後看一下）')
                 else:
                     note(f'Threads {label(e)} {slot} 沒發出，補發觸發失敗（HTTP {st}；暫停中也會這樣）')

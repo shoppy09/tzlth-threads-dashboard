@@ -520,6 +520,176 @@ w.cstatus = {'*': ['ERROR']}
 run(w, 'dry', 'preflight', cross='live')
 ck('L2 預跑：狀態 ERROR 算有問題並推', any('預跑' in n for n in ps.NOTES) and not w.published, ps.NOTES)
 
+# 18 送出出錯≠沒發出（HQ tasks L125，2026-12-16 6C 查照差異版第 4 版，Tim「按照你的建議，執行」）
+#    官方 troubleshooting 頁：容器 PUBLISHED＝已發出；對 PUBLISHED 的容器再送 threads_publish 只回原編號、不重發。
+#    舊版：第 1 格送出逾時一律寫「沒有發出任何內容」、第 N 格就停；這一段在舊版會失敗。
+import socket  # noqa: E402
+import urllib.error  # noqa: E402
+
+
+def http_err(code):
+    return urllib.error.HTTPError('https://graph.threads.net/x', code, 'err', {}, None)
+
+
+class World2(World):
+    """發布動作照劇本走：'ok'／('posted', 例外)＝其實發出了但回錯／('lost', 例外)＝沒發出且回錯。
+    容器狀態依實況：已發出 PUBLISHED，否則 FINISHED；unreadable 裡的容器一律讀不到。"""
+    def __init__(self, *a, publish_script=(), create_raise=(), unreadable=(), **k):
+        super().__init__(*a, **k)
+        self.publish_script = list(publish_script)
+        self.create_raise = list(create_raise)
+        self.unreadable = set(unreadable)
+        self.pub_by_cid, self.text_of, self.ctext = {}, {}, {}
+        self.publish_calls = 0
+
+    def threads_post(self, endpoint, params):
+        if endpoint.endswith('/threads'):
+            if self.create_raise:
+                e = self.create_raise.pop(0)
+                if e:
+                    raise e
+            cid = f'c{len(self.containers) + 1}'
+            self.containers.append((params['text'], params.get('reply_to_id')))
+            self.ctext[cid] = params['text']
+            return {'id': cid}
+        if endpoint.endswith('/threads_publish'):
+            self.publish_calls += 1
+            cid = params['creation_id']
+            if cid in self.pub_by_cid:                # 官方：同一個容器再送只回原編號
+                return {'id': self.pub_by_cid[cid]}
+            act = self.publish_script.pop(0) if self.publish_script else 'ok'
+            if act == 'ok' or act[0] == 'posted':
+                pid = f'p{len(self.published) + 1}'
+                self.published.append(pid)
+                self.pub_by_cid[cid] = pid
+                self.text_of[pid] = self.ctext[cid]
+                if act != 'ok':
+                    raise act[1]
+                return {'id': pid}
+            raise act[1]
+        return {}
+
+    def threads_get(self, path, token=None, opener=None):
+        pid = path[1:].split('?')[0]
+        if 'fields=status' in path and not path.startswith('/me'):
+            self.status_checks.append(pid)
+            if pid in self.unreadable:
+                return {}
+            return {'status': 'PUBLISHED' if pid in self.pub_by_cid else 'FINISHED'}
+        if pid in self.text_of:
+            return {'id': pid, 'text': self.text_of[pid], 'permalink': f'https://threads/{pid}'}
+        return super().threads_get(path, token, opener)
+
+
+def run2(w, mode, task, budget_over=False):
+    run_args = (w, mode, task)
+    real = getattr(ps, 'over_budget', None)      # getattr：舊版沒有這支，讓舊版對照也跑得完（逐項失敗而不是整支中斷）
+    ps.over_budget = (lambda: True) if budget_over else (lambda: False)
+    try:
+        run(*run_args)
+    except Exception as e:  # noqa: BLE001
+        ck('6C 執行不中斷', False, repr(e)[:120])
+    finally:
+        ps.over_budget = real
+
+
+def q0(w):
+    return w.files[ps.FILE_PATH][0]
+
+
+TO = socket.timeout('timed out')
+
+# 18a 建容器 503 一次 → 重試後發完
+w = World2([entry()], T1057, create_raise=[http_err(503)])
+run2(w, 'live', 'publish')
+ck('6C 建容器 503 → 重試後發完', q0(w)['status'] == 'published' and len(w.published) == 3, (q0(w)['status'], w.published))
+
+# 18b 建容器 400 → 不重試、確定沒發出
+w = World2([entry()], T1057, create_raise=[http_err(400)])
+run2(w, 'live', 'publish')
+ck('6C 建容器 400 → 不重試、標 failed', q0(w)['status'] == 'failed' and not w.containers and not w.published, q0(w))
+
+# 18c 第 2 格送出逾時、其實已發出 → 查到 PUBLISHED → 再送拿回原編號 → 接著發完、不重複
+w = World2([entry()], T1057, publish_script=['ok', ('posted', TO)])
+run2(w, 'live', 'publish')
+ck('6C 第 2 格逾時但已發出 → 接著發完、不重複', q0(w)['status'] == 'published' and len(w.published) == 3
+   and q0(w).get('post_ids') == ['p1', 'p2', 'p3'] and q0(w).get('readback', {}).get('ok') is True, (q0(w), w.published))
+ck('6C 第 2 格逾時但已發出 → 不推「沒發出」', not any('沒有發出' in n for n in ps.NOTES), ps.NOTES)
+
+# 18d 第 1 格送出 503、其實沒發出 → FINISHED → 再送一次發出
+w = World2([entry()], T1057, publish_script=[('lost', http_err(503))])
+run2(w, 'live', 'publish')
+ck('6C 第 1 格 503 沒發出 → 再送一次、發完', q0(w)['status'] == 'published' and len(w.published) == 3, (q0(w), w.published))
+
+# 18e 第 1 格送出 400 兩次、容器仍 FINISHED → 確定沒發出、標 failed
+w = World2([entry()], T1057, publish_script=[('lost', http_err(400)), ('lost', http_err(400))])
+run2(w, 'live', 'publish')
+ck('6C 送出 400 兩次 → failed、通知寫已確認沒發出', q0(w)['status'] == 'failed' and not w.published
+   and any('已確認沒有發出' in n for n in ps.NOTES), (q0(w), ps.NOTES))
+
+# 18f 第 2 格送出逾時、容器狀態一直讀不到 → 改回 pending＋resume、通知「先不要手動發」
+w = World2([entry()], T1057, publish_script=['ok', ('posted', TO)], unreadable={'c2'})
+run2(w, 'live', 'publish')
+q = q0(w)
+ck('6C 查不出 → pending＋resume', q['status'] == 'pending' and q.get('resume') == {'cell': 2, 'cid': 'c2'}
+   and q.get('post_ids') == ['p1'], q)
+ck('6C 查不出 → 發布前 1 次＋送出後 5 次', w.status_checks.count('c2') == 1 + getattr(ps, 'CONFIRM_MAX_CHECKS', 5), w.status_checks)
+ck('6C 查不出 → 通知「先不要手動發」', any('先不要手動發' in n for n in ps.NOTES), ps.NOTES)
+
+# 18g 接著 12:30 補發：c2 讀得到了、是 PUBLISHED → 拿回 p2、接著發第 3 格、清掉 resume
+w.now, w.unreadable = T1230, set()
+before = len(w.published)
+run2(w, 'live', 'publish')
+q = q0(w)
+ck('6C 補發接手：PUBLISHED → 只發剩下 1 格', q['status'] == 'published' and len(w.published) == before + 1
+   and q.get('post_ids') == ['p1', 'p2', 'p3'] and q.get('resume') is None, (q, w.published))
+ck('6C 補發接手：第 3 格接在第 2 格後面', w.containers[-1][1] == 'p2', w.containers)
+ck('6C 補發接手：讀回一致', q.get('readback', {}).get('ok') is True, q.get('readback'))
+
+# 18h 接手時那一格其實沒發出（FINISHED）→ 這次才發出、接著發完
+e = entry(status='pending')
+e.update(post_ids=['p1'], resume={'cell': 2, 'cid': 'c2'})
+w = World2([e], T1230)
+w.containers = [(CELLS[0], None), (CELLS[1], 'p1')]
+w.ctext = {'c1': CELLS[0], 'c2': CELLS[1]}
+w.published, w.pub_by_cid, w.text_of = ['p1'], {'c1': 'p1'}, {'p1': CELLS[0]}
+run2(w, 'live', 'publish')
+q = q0(w)
+ck('6C 接手 FINISHED → 那一格這次發出、發完', q['status'] == 'published' and q.get('post_ids') == ['p1', 'p2', 'p3'], (q, w.published))
+
+# 18i 超過整次預算 → 第 1 格前就停、pending＋resume（cid 空）；接手時從第 1 格發
+w = World2([entry()], T1057)
+run2(w, 'live', 'publish', budget_over=True)
+q = q0(w)
+ck('6C 超過預算 → 不開始、pending＋resume', q['status'] == 'pending' and not w.published
+   and q.get('resume') == {'cell': 1, 'cid': None}, q)
+w.now = T1230
+run2(w, 'live', 'publish')
+ck('6C 預算停下後接手 → 從第 1 格發完', q0(w)['status'] == 'published' and len(w.published) == 3, q0(w))
+
+# 18j 帶 resume、到 18:57 已晚超過 2 小時 → partially_published、通知「不確定、不要直接重發」
+e = entry(status='pending')
+e.update(post_ids=['p1'], resume={'cell': 2, 'cid': 'c2'})
+w = World2([e], datetime(2026, 10, 29, 18, 57, tzinfo=pc.TW))
+run2(w, 'live', 'publish')
+ck('6C 帶 resume 晚了 → partially_published、不寫「不發」', q0(w)['status'] == 'partially_published'
+   and any('不要直接重發' in n for n in ps.NOTES) and not any('，不發（' in n for n in ps.NOTES), (q0(w), ps.NOTES))
+
+# 18k 發前查近 48 小時出錯 → 不發、保持 pending、推通知（舊版會直接中斷整次執行）
+w = World2([entry()], T1057)
+_g = w.threads_get
+w.threads_get = lambda path, token=None, opener=None: (_ for _ in ()).throw(http_err(500)) if path.startswith('/me/threads?') else _g(path, token, opener)
+run2(w, 'live', 'publish')
+ck('6C 發前查重出錯 → 不發、保持 pending', not w.published and q0(w)['status'] == 'pending'
+   and any('查不了' in n for n in ps.NOTES), (q0(w), ps.NOTES))
+
+# 18l 正式比對：帶 resume 的那則 → 觸發補發、通知寫「先確認再接著發」
+e = entry(status='pending')
+e.update(post_ids=['p1'], resume={'cell': 2, 'cid': 'c2'})
+w = World2([e], T1230)
+run2(w, 'live', 'compare')
+ck('6C 比對：帶 resume → 觸發補發、通知寫先確認', w.dispatches and any('先確認再接著發' in n for n in ps.NOTES), (w.dispatches, ps.NOTES))
+
 # 15 預設參數不可綁死連網函式（HQ tasks「看板禁止連網守衛擋不到 threads_get」，2026-10-30）：
 #    `opener=urllib.request.urlopen` 在定義時就綁死真函式，守衛換的是模組屬性，換不到它
 ck('前面所有情境都沒有嘗試連網', not NET_ATTEMPTS, NET_ATTEMPTS)
