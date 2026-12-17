@@ -2585,16 +2585,29 @@
       }
     ],
     "scheduled_at": "2026-12-17T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-10T14:02:55+08:00",
-    "published_at": null,
+    "published_at": "2026-12-17T19:03:15.136713+08:00",
     "error": null,
     "title": "老員工能力跟不上，想淘汰換血？主管們，小心這些無形成本",
     "approved_hash": "8c2f7d8c1bd87642ba3df142ed6056cea236440172b3c39c0393f7acdc7f8358",
     "approved_at": "2026-12-10T14:02:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-17-FB-老員工換血無形成本.md",
-    "lease_acquired_at": "2026-12-17T19:00:00.422137+08:00"
+    "post_ids": [
+      "18119742875152615",
+      "18130277836915141",
+      "18081843482731500",
+      "18012485606990780",
+      "18125649124969494"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhDBVBgm9NO",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhDBVBgm9NO"
+    },
+    "resume": null
   },
   {
     "id": "26c3eebd-b39a-45d3-acb6-44e09404cac8",
