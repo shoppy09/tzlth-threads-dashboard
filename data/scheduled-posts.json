@@ -2479,16 +2479,28 @@
       }
     ],
     "scheduled_at": "2026-12-18T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-10T14:02:55+08:00",
-    "published_at": null,
+    "published_at": "2026-12-18T19:02:44.143514+08:00",
     "error": null,
     "title": "一早醒來，先決定不做的事：一張只有 3 種標記的清單",
     "approved_hash": "242c367156a33f01b0e45ce90e78129231f02d1d800dde821b7f6cc64c3fd507",
     "approved_at": "2026-12-10T14:02:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-18-FB-先決定不做的事.md",
-    "lease_acquired_at": "2026-12-18T19:00:00.363983+08:00"
+    "post_ids": [
+      "18070417343537738",
+      "18112812590315110",
+      "18154939303536491",
+      "18381786061214503"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhFmH-LEcOh",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhFmH-LEcOh"
+    },
+    "resume": null
   },
   {
     "id": "29fd0478-0a68-47b3-8dca-e9632f75135b",
