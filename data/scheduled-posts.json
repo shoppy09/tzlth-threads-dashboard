@@ -2829,16 +2829,30 @@
       }
     ],
     "scheduled_at": "2026-12-19T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-11T14:01:56+08:00",
-    "published_at": null,
+    "published_at": "2026-12-19T11:03:54.106812+08:00",
     "error": null,
     "title": "大客戶換了窗口，生意跟著走，你才發現關係只綁在一個人身上",
     "approved_hash": "6e3c82c2ca9f2cb52b10c6dc7a9b105800eb234824fdf82addace57ad2bfee36",
     "approved_at": "2026-12-11T14:01:56+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-19-Threads-客戶換窗口.md",
-    "lease_acquired_at": "2026-12-19T11:00:00.248781+08:00"
+    "post_ids": [
+      "18104237549084278",
+      "18129242386940781",
+      "18107165282382620",
+      "18656434342057316",
+      "18141553165710094",
+      "18115706756240976"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhHT_H6l5Sp",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhHT_H6l5Sp"
+    },
+    "resume": null
   },
   {
     "id": "3dbdd122-275d-4c0e-b010-946d4731a111",
