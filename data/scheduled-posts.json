@@ -3093,16 +3093,30 @@
       }
     ],
     "scheduled_at": "2026-12-20T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-17T14:13:10+08:00",
-    "published_at": null,
+    "published_at": "2026-12-20T11:03:57.102286+08:00",
     "error": null,
     "title": "會議上你先說的點子沒人理，換別人說一次就通過了",
     "approved_hash": "3f21a820b7cd279745ac69ebdbada68050d5dcb3dd2476e93f6e008835bcd86a",
     "approved_at": "2026-12-17T14:13:10+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-20-Threads-點子換人說才通過.md",
-    "lease_acquired_at": "2026-12-20T11:00:00.420913+08:00"
+    "post_ids": [
+      "18196007488412946",
+      "18124944454770312",
+      "18345717118261179",
+      "18079619417626044",
+      "18110767967643717",
+      "18100539830149249"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhJ4yCglDzk",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhJ4yCglDzk"
+    },
+    "resume": null
   },
   {
     "id": "2182d857-153c-4f51-bccc-b183de52406c",
