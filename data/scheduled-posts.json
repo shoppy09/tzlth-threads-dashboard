@@ -3093,7 +3093,7 @@
       }
     ],
     "scheduled_at": "2026-12-20T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-17T14:13:10+08:00",
     "published_at": null,
     "error": null,
@@ -3101,7 +3101,8 @@
     "approved_hash": "3f21a820b7cd279745ac69ebdbada68050d5dcb3dd2476e93f6e008835bcd86a",
     "approved_at": "2026-12-17T14:13:10+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-20-Threads-點子換人說才通過.md"
+    "source_draft": "2026-12-20-Threads-點子換人說才通過.md",
+    "lease_acquired_at": "2026-12-20T11:00:00.420913+08:00"
   },
   {
     "id": "2182d857-153c-4f51-bccc-b183de52406c",
