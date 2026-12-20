@@ -2744,7 +2744,7 @@
       }
     ],
     "scheduled_at": "2026-12-20T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-17T09:36:45+08:00",
     "published_at": null,
     "error": null,
@@ -2752,7 +2752,8 @@
     "approved_hash": "5fba5367476804107e109532f8bc697383b32e311e75ebf6343d1a574dd64a97",
     "approved_at": "2026-12-17T09:36:45+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-20-FB-想辭職又怕後悔.md"
+    "source_draft": "2026-12-20-FB-想辭職又怕後悔.md",
+    "lease_acquired_at": "2026-12-20T19:00:00.621388+08:00"
   },
   {
     "id": "00f4b98a-6f24-475f-b52f-f827e35c7fdb",
