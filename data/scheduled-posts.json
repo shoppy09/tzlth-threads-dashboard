@@ -2744,16 +2744,29 @@
       }
     ],
     "scheduled_at": "2026-12-20T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-17T09:36:45+08:00",
-    "published_at": null,
+    "published_at": "2026-12-20T19:03:31.049503+08:00",
     "error": null,
     "title": "好想辭職換工作，又怕後悔？最該怕的不是選錯邊",
     "approved_hash": "5fba5367476804107e109532f8bc697383b32e311e75ebf6343d1a574dd64a97",
     "approved_at": "2026-12-17T09:36:45+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-20-FB-想辭職又怕後悔.md",
-    "lease_acquired_at": "2026-12-20T19:00:00.621388+08:00"
+    "post_ids": [
+      "17928310245219985",
+      "18103398275688601",
+      "18006494736042344",
+      "18046112174661789",
+      "18103027616538626"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhKvtzXHFo0",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhKvtzXHFo0"
+    },
+    "resume": null
   },
   {
     "id": "00f4b98a-6f24-475f-b52f-f827e35c7fdb",
