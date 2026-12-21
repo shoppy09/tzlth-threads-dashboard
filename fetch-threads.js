@@ -195,14 +195,48 @@ async function getAllReplies() {
 
 const THREAD_PARTS_FILE = 'thread-parts.json';
 
-async function writeThreadParts(ownIds) {
+// 2026-12-21（HQ tasks「看板留言數把自己的串文續格也算進去」，1C）：
+//   API 的 replies 含自己接在後面的續格與自己回覆讀者的留言（12-18 實測 28 篇 109 則，自己的續格 98）。
+//   讀者留言＝replies 減掉 /me/replies 裡 root_post 是這篇的自己回覆（續格＋回覆讀者都算）。
+//   只存數字，不存任何回覆內文（本 repo 是 public）。`comments` 原值保留不動（HQ 試行與 AK 仍用原值）。
+//   /me/replies 抓失敗或只抓到一部分（partial）→ 兩欄都寫 null，不得拿原值填，避免把多算的數當讀者留言。
+function applyReaderCounts(posts, replies, status) {
+  const ok = status === 'ok' && Array.isArray(replies);
+  const own = new Map();
+  if (ok) {
+    const ids = new Set(posts.map(p => p.id));
+    for (const r of replies) {
+      const root = r.root_post && r.root_post.id;
+      if (root && ids.has(root)) own.set(root, (own.get(root) || 0) + 1);
+    }
+  }
+  for (const p of posts) {
+    if (!ok) { p.own_replies = null; p.reader_comments = null; continue; }
+    const n = own.get(p.id) || 0;
+    p.own_replies = n;
+    p.reader_comments = Math.max(0, (p.comments || 0) - n);
+  }
+  return { ok, postsWithOwn: own.size };
+}
+
+async function loadReplies() {
+  try {
+    return await getAllReplies();
+  } catch (e) {
+    return { replies: null, pages: 0, status: 'failed', error: e };
+  }
+}
+
+async function writeThreadParts(ownIds, preloaded) {
   console.log('\n🧵 取得自串文第 2 格以後...');
   const file = path.join(__dirname, THREAD_PARTS_FILE);
   let prev = null;
   try { prev = JSON.parse(fs.readFileSync(file, 'utf-8')); } catch {}
   const now = new Date().toISOString();
   try {
-    const { replies, pages, status } = await getAllReplies();
+    const loaded = preloaded || await getAllReplies();
+    if (loaded.error) throw loaded.error;
+    const { replies, pages, status } = loaded;
     const byRoot = buildThreadParts(replies, ownIds);
     const postsObj = {};
     let count = 0;
@@ -337,6 +371,16 @@ async function main() {
   const quoteFieldReturned = threads.filter(t => 'is_quote_post' in t).length;
   console.log(`🔁 is_quote_post 欄位回傳 ${quoteFieldReturned}/${threads.length} 篇，其中引用貼文 ${posts.filter(p => p.isQuotePost).length} 篇`);
 
+  // 4a. 自己的回覆（續格＋回覆讀者）→ 讀者留言數（2026-12-21，見 applyReaderCounts 註解）
+  console.log('\n💬 取得自己的回覆，算讀者留言...');
+  const repliesLoaded = await loadReplies();
+  const rc = applyReaderCounts(posts, repliesLoaded.replies, repliesLoaded.status);
+  if (rc.ok) {
+    console.log(`   ✅ 自己的回覆 ${repliesLoaded.replies.length} 則，落在 ${rc.postsWithOwn} 篇；讀者留言合計 ${posts.reduce((s, p) => s + p.reader_comments, 0)}`);
+  } else {
+    console.log(`::warning::自己的回覆沒抓完整（${repliesLoaded.status}），本次讀者留言寫 null`);
+  }
+
   const totalViews = posts.reduce((s, p) => s + p.views, 0);
   const totalLikes = posts.reduce((s, p) => s + p.likes, 0);
   const totalComments = posts.reduce((s, p) => s + p.comments, 0);
@@ -366,7 +410,7 @@ async function main() {
   console.log('   請在儀表板中點「匯入 API 數據」載入');
 
   // 5b. 串文全格 → 獨立檔 thread-parts.json（fail-soft：任何錯誤都不影響上面已寫好的主資料）
-  await writeThreadParts(new Set(posts.map(p => p.id)));
+  await writeThreadParts(new Set(posts.map(p => p.id)), repliesLoaded);
 
   // 6. 追蹤者數歷史記錄
   console.log('\n👥 取得追蹤者數...');
@@ -404,4 +448,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { classifyApiError, getWithRetry, get, buildThreadParts, getAllReplies, getPostInsights, writeThreadParts };
+module.exports = { classifyApiError, getWithRetry, get, buildThreadParts, getAllReplies, getPostInsights, writeThreadParts, applyReaderCounts };

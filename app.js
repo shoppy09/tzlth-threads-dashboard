@@ -312,15 +312,21 @@ function getFilteredPosts() {
   });
 }
 
+// 2026-12-21（HQ 1C）：留言一律顯示讀者留言（API 回覆數扣掉自己的續格與自己回覆讀者），
+// 抓取時自己的回覆沒抓完整 → reader_comments 是 null，退回原值 comments（含自己）。原值在貼文視窗與匯出另列。
+function rc(p) {
+  return typeof p.reader_comments === 'number' ? p.reader_comments : rc(p);
+}
+
 function totalEngagement(p) {
   // 互動總數＝讚+留言+轉發+引用（對齊 Threads 官方互動率公式）；真‧分享(shares) 為獨立北極星指標，不計入此處
-  return (p.likes || 0) + (p.comments || 0) + (p.reposts || 0) + (p.quotes || 0);
+  return (p.likes || 0) + rc(p) + (p.reposts || 0) + (p.quotes || 0);
 }
 
 // 以瀏覽數計算互動率（%），需至少 100 瀏覽；無瀏覽數時回傳 null
 function viewEngRate(p) {
   if ((p.views || 0) > 100) {
-    return ((p.likes || 0) + (p.comments || 0) + (p.reposts || 0)) / p.views * 100;
+    return ((p.likes || 0) + rc(p) + (p.reposts || 0)) / p.views * 100;
   }
   return null;
 }
@@ -534,7 +540,7 @@ function refreshDashboard() {
 
   if (n > 0) {
     const avgLikes = Math.round(filtered.reduce((s, p) => s + p.likes, 0) / n);
-    const avgComments = Math.round(filtered.reduce((s, p) => s + p.comments, 0) / n);
+    const avgComments = Math.round(filtered.reduce((s, p) => s + rc(p), 0) / n);
     const avgReposts = Math.round(filtered.reduce((s, p) => s + (p.reposts || 0), 0) / n);
     const avgViews = Math.round(filtered.reduce((s, p) => s + (p.views || 0), 0) / n);
     document.getElementById('kpi-views').textContent = avgViews.toLocaleString();
@@ -590,10 +596,10 @@ function refreshDashboard() {
 
         if (prevPosts.length > 0 && n > 0) {
           const prevAvgLikes = prevPosts.reduce((s,p) => s + p.likes, 0) / prevPosts.length;
-          const prevAvgComments = prevPosts.reduce((s,p) => s + p.comments, 0) / prevPosts.length;
+          const prevAvgComments = prevPosts.reduce((s,p) => s + rc(p), 0) / prevPosts.length;
           const prevAvgViews = prevPosts.reduce((s,p) => s + (p.views||0), 0) / prevPosts.length;
           const avgLikesVal = Math.round(filtered.reduce((s, p) => s + p.likes, 0) / n);
-          const avgCommentsVal = Math.round(filtered.reduce((s, p) => s + p.comments, 0) / n);
+          const avgCommentsVal = Math.round(filtered.reduce((s, p) => s + rc(p), 0) / n);
           const avgViewsVal = Math.round(filtered.reduce((s, p) => s + (p.views||0), 0) / n);
 
           const showDelta = (elId, current, previous) => {
@@ -606,7 +612,7 @@ function refreshDashboard() {
           };
 
           showDelta('kpi-likes-sub', avgLikesVal, prevAvgLikes);
-          showDelta('kpi-comments-sub', avgCommentsVal, Math.round(prevPosts.reduce((s,p)=>s+p.comments,0)/prevPosts.length));
+          showDelta('kpi-comments-sub', avgCommentsVal, Math.round(prevPosts.reduce((s,p)=>s+rc(p),0)/prevPosts.length));
           showDelta('kpi-views-sub', avgViewsVal, prevAvgViews);
         }
       }
@@ -658,7 +664,7 @@ function renderCharts(filtered) {
       labels: sorted.map(p => p.date.slice(5)),
       datasets: [
         { label: '❤️ 愛心', data: sorted.map(p => p.likes), borderColor: '#e74c3c', backgroundColor: 'rgba(231,76,60,0.1)', fill: true, tension: 0.3 },
-        { label: '💬 留言', data: sorted.map(p => p.comments), borderColor: '#3498db', backgroundColor: 'rgba(52,152,219,0.1)', fill: true, tension: 0.3 },
+        { label: '💬 留言', data: sorted.map(p => rc(p)), borderColor: '#3498db', backgroundColor: 'rgba(52,152,219,0.1)', fill: true, tension: 0.3 },
         { label: '🔁 轉發', data: sorted.map(p => p.reposts || 0), borderColor: '#27ae60', backgroundColor: 'rgba(39,174,96,0.1)', fill: true, tension: 0.3 },
         { label: '👁 瀏覽', data: sorted.map(p => p.views || 0), borderColor: '#f39c12', backgroundColor: 'rgba(243,156,18,0.05)', fill: false, tension: 0.3, yAxisID: 'y1' },
       ]
@@ -680,7 +686,7 @@ function renderCharts(filtered) {
   filtered.forEach(p => {
     if (!typeData[p.type]) typeData[p.type] = { likes: 0, comments: 0, reposts: 0, views: 0, count: 0 };
     typeData[p.type].likes += p.likes;
-    typeData[p.type].comments += p.comments;
+    typeData[p.type].comments += rc(p);
     typeData[p.type].reposts += (p.reposts || 0);
     typeData[p.type].views = (typeData[p.type].views || 0) + (p.views || 0);
     typeData[p.type].count++;
@@ -772,7 +778,7 @@ function renderCharts(filtered) {
   // 5. Engagement Distribution Doughnut
   destroyChart('engagement');
   const totalLikes = filtered.reduce((s, p) => s + p.likes, 0);
-  const totalComments = filtered.reduce((s, p) => s + p.comments, 0);
+  const totalComments = filtered.reduce((s, p) => s + rc(p), 0);
   const totalReposts = filtered.reduce((s, p) => s + (p.reposts || 0), 0);
   const totalShares = filtered.reduce((s, p) => s + (p.shares || 0), 0);
   const totalQuotes = filtered.reduce((s, p) => s + (p.quotes || 0), 0);
@@ -816,7 +822,7 @@ function renderTopPosts(filtered) {
       </div>
       <div class="top-post-stats">
         <span>❤️ ${p.likes.toLocaleString()}</span>
-        <span>💬 ${p.comments}</span>
+        <span title="讀者留言；含自己的續格 ${p.comments || 0}">💬 ${rc(p)}</span>
         <span>🔁 ${p.reposts || 0}</span>
         <span>🗣 ${p.quotes || 0}</span>
         <span>📤 ${p.shares || 0}</span>
@@ -941,7 +947,7 @@ function renderPostsTable() {
       <td>${p.media || '-'}</td>
       <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer" title="點擊查看全文" onclick="openPostModal('${p.id}')">${escapeHtml(p.title)}</td>
       <td>${p.likes.toLocaleString()}</td>
-      <td>${p.comments}</td>
+      <td title="讀者留言；含自己的續格 ${p.comments || 0}">${rc(p)}</td>
       <td>${p.reposts || 0}</td>
       <td>${p.quotes || 0}</td>
       <td>${p.shares || 0}</td>
@@ -1009,11 +1015,11 @@ document.getElementById('postsExportBtn')?.addEventListener('click', () => {
   else if (sortF === 'engagement-desc') filtered.sort((a, b) => totalEngagement(b) - totalEngagement(a));
   if (filtered.length === 0) { showToast('沒有可匯出的數據'); return; }
   const esc = s => `"${(s || '').toString().replace(/"/g, '""')}"`;
-  const headers = ['日期','時間','類型','媒體','主題（80字）','完整內文','愛心','留言','轉發','引用','分享','瀏覽','互動總數','Hashtag','連結'];
+  const headers = ['日期','時間','類型','媒體','主題（80字）','完整內文','愛心','留言（讀者）','留言（含自己）','轉發','引用','分享','瀏覽','互動總數','Hashtag','連結'];
   const rows = filtered.map(p => [
     p.date, p.time || '', p.type, p.media || '',
     esc(p.title), esc(p.fullText || p.title || ''),
-    p.likes || 0, p.comments || 0, p.reposts || 0, p.quotes || 0, p.shares || 0, p.views || 0,
+    p.likes || 0, rc(p), p.comments || 0, p.reposts || 0, p.quotes || 0, p.shares || 0, p.views || 0,
     totalEngagement(p), esc(p.hashtags || ''), esc(p.permalink || '')
   ]);
   const csv = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
@@ -1049,7 +1055,7 @@ window.openPostModal = function(postId) {
   document.getElementById('modalText').textContent = p.fullText || p.title || '（無全文）';
   const stats = document.getElementById('modalStats');
   const rate = viewEngRate(p);
-  stats.innerHTML = `❤️ ${p.likes || 0}　💬 ${p.comments || 0}　🔁 ${p.reposts || 0}　👁 ${(p.views || 0).toLocaleString()}${rate ? `　互動率 ${rate.toFixed(2)}%` : ''}`;
+  stats.innerHTML = `❤️ ${p.likes || 0}　💬 ${rc(p)}（含自己的續格 ${p.comments || 0}）　🔁 ${p.reposts || 0}　👁 ${(p.views || 0).toLocaleString()}${rate ? `　互動率 ${rate.toFixed(2)}%` : ''}`;
   const link = document.getElementById('modalLink');
   if (link) { link.href = p.permalink || '#'; link.style.display = p.permalink ? 'inline' : 'none'; }
   const notesEl = document.getElementById('modalNotes');
@@ -1098,7 +1104,7 @@ function generateInsights() {
   allPosts.forEach(p => {
     if (!typeStats[p.type]) typeStats[p.type] = { likes: 0, comments: 0, total: 0, count: 0 };
     typeStats[p.type].likes += p.likes;
-    typeStats[p.type].comments += p.comments;
+    typeStats[p.type].comments += rc(p);
     typeStats[p.type].total += totalEngagement(p);
     typeStats[p.type].count++;
   });
@@ -1224,7 +1230,7 @@ function generateInsights() {
 
   // 4. Comment-to-like ratio (engagement quality)
   const totalLikes = allPosts.reduce((s, p) => s + p.likes, 0);
-  const totalComments = allPosts.reduce((s, p) => s + p.comments, 0);
+  const totalComments = allPosts.reduce((s, p) => s + rc(p), 0);
   const clRatio = totalLikes > 0 ? (totalComments / totalLikes * 100).toFixed(1) : '0';
 
   if (clRatio > 5) {
@@ -1490,9 +1496,9 @@ document.getElementById('clearAllData').addEventListener('click', () => {
 // ===== Export CSV =====
 document.getElementById('exportBtn').addEventListener('click', () => {
   if (posts.length === 0) { showToast('沒有數據可匯出'); return; }
-  const headers = ['日期', '時間', '類型', '媒體', '主題', '愛心數', '留言數', '轉發數', '引用數', '分享數', '瀏覽數', 'Hashtag', '備註'];
+  const headers = ['日期', '時間', '類型', '媒體', '主題', '愛心數', '留言數（讀者）', '留言數（含自己）', '轉發數', '引用數', '分享數', '瀏覽數', 'Hashtag', '備註'];
   const csvEscape = s => `"${(s || '').replace(/"/g, '""')}"`;
-  const rows = posts.map(p => [p.date, p.time, p.type, p.media, csvEscape(p.title), p.likes, p.comments, p.reposts || 0, p.quotes || 0, p.shares || 0, p.views || 0, csvEscape(p.hashtags), csvEscape(p.notes)]);
+  const rows = posts.map(p => [p.date, p.time, p.type, p.media, csvEscape(p.title), p.likes, rc(p), p.comments, p.reposts || 0, p.quotes || 0, p.shares || 0, p.views || 0, csvEscape(p.hashtags), csvEscape(p.notes)]);
   const bom = '\uFEFF';
   const csv = bom + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
@@ -1572,6 +1578,8 @@ document.getElementById('importApiFile').addEventListener('change', e => {
         isQuotePost: p.isQuotePost || false,
         likes: p.likes || 0,
         comments: p.comments || 0,
+        reader_comments: typeof p.reader_comments === 'number' ? p.reader_comments : null,  // 2026-12-21 HQ 1C
+        own_replies: typeof p.own_replies === 'number' ? p.own_replies : null,
         reposts: p.reposts || 0,
         shares: p.shares || 0,
         views: p.views || 0,
@@ -1672,7 +1680,7 @@ function autoLoadApiData() {
       // 檢查是否有更新的數據
       // TZ_VERSION：時區轉換版本。localStorage 內可能殘留轉換前（UTC）的快取，
       // 版本不符時強制重載一次。轉換規則若再變更，遞增本字串即可。
-      const TZ_VERSION = 'tw8-1';
+      const TZ_VERSION = 'tw8-2';  // 2026-12-21 HQ 1C：加讀者留言欄，強制重載一次
       const lastLoaded = localStorage.getItem('threads_last_fetched');
       const lastTz = localStorage.getItem('threads_tz_version');
       if (lastLoaded === data.fetchedAt && lastTz === TZ_VERSION && posts.length > 0) {
@@ -1691,6 +1699,8 @@ function autoLoadApiData() {
         isQuotePost: p.isQuotePost || false,
         likes: p.likes || 0,
         comments: p.comments || 0,
+        reader_comments: typeof p.reader_comments === 'number' ? p.reader_comments : null,  // 2026-12-21 HQ 1C
+        own_replies: typeof p.own_replies === 'number' ? p.own_replies : null,
         reposts: p.reposts || 0,
         shares: p.shares || 0,
         views: p.views || 0,
@@ -2063,14 +2073,14 @@ function generateHealthCheck() {
 
   // 4. Engagement Quality (comment-to-like ratio)
   const totalLikes = allPosts.reduce((s,p) => s + p.likes, 0);
-  const totalComments = allPosts.reduce((s,p) => s + p.comments, 0);
+  const totalComments = allPosts.reduce((s,p) => s + rc(p), 0);
   const clRatio = totalLikes > 0 ? (totalComments / totalLikes) : 0;
   scores.engagement = Math.min(100, Math.round(clRatio * 10 * 100)); // 10% ratio = 100
 
   // 5. Growth Momentum (recent vs older performance)
   const older = allPosts.filter(p => new Date(p.date) < thirtyDaysAgo);
-  const recentAvg = recent.length > 0 ? recent.reduce((s,p) => s + p.likes + p.comments + p.reposts, 0) / recent.length : 0;
-  const olderAvg = older.length > 0 ? older.reduce((s,p) => s + p.likes + p.comments + p.reposts, 0) / older.length : 0;
+  const recentAvg = recent.length > 0 ? recent.reduce((s,p) => s + p.likes + rc(p) + p.reposts, 0) / recent.length : 0;
+  const olderAvg = older.length > 0 ? older.reduce((s,p) => s + p.likes + rc(p) + p.reposts, 0) / older.length : 0;
   const momentum = olderAvg > 0 ? (recentAvg / olderAvg) : 1;
   scores.momentum = Math.min(100, Math.round(momentum * 50)); // 2x growth = 100
 
@@ -2165,8 +2175,8 @@ function generateHealthCheck() {
   // Text length insight（使用 fullText 實際長度，並納入瀏覽互動率比較）
   const shortP = allPosts.filter(p => (p.fullText || '').length > 0 && (p.fullText || '').length < 150);
   const longP = allPosts.filter(p => (p.fullText || '').length >= 300);
-  const shortAvgEng = shortP.length > 0 ? Math.round(shortP.reduce((s,p) => s + p.likes + p.comments + p.reposts, 0) / shortP.length) : 0;
-  const longAvgEng = longP.length > 0 ? Math.round(longP.reduce((s,p) => s + p.likes + p.comments + p.reposts, 0) / longP.length) : 0;
+  const shortAvgEng = shortP.length > 0 ? Math.round(shortP.reduce((s,p) => s + p.likes + rc(p) + p.reposts, 0) / shortP.length) : 0;
+  const longAvgEng = longP.length > 0 ? Math.round(longP.reduce((s,p) => s + p.likes + rc(p) + p.reposts, 0) / longP.length) : 0;
   const ratioSL = longAvgEng > 0 ? (shortAvgEng / longAvgEng).toFixed(1) : '?';
   const longPct = allPosts.length > 0 ? (longP.length / allPosts.length * 100).toFixed(0) : 0;
   const shortPct = allPosts.length > 0 ? (shortP.length / allPosts.length * 100).toFixed(0) : 0;
@@ -2316,14 +2326,14 @@ document.getElementById('predictBtn')?.addEventListener('click', () => {
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
         <div class="viral-card"><h4>預測互動</h4><p style="font-size:24px;font-weight:700;color:var(--accent)">${avg}</p><p>基於整體平均</p></div>
         <div class="viral-card"><h4>預測愛心</h4><p style="font-size:24px;font-weight:700;color:#e74c3c">${Math.round(posts.reduce((s,p)=>s+p.likes,0)/posts.length)}</p></div>
-        <div class="viral-card"><h4>預測留言</h4><p style="font-size:24px;font-weight:700;color:#3498db">${Math.round(posts.reduce((s,p)=>s+p.comments,0)/posts.length)}</p></div>
+        <div class="viral-card"><h4>預測留言</h4><p style="font-size:24px;font-weight:700;color:#3498db">${Math.round(posts.reduce((s,p)=>s+rc(p),0)/posts.length)}</p></div>
       </div>
       <p style="font-size:11px;color:var(--text-muted);margin-top:8px">⚠️ 找不到足夠的相似貼文，使用整體平均估算</p>`;
     return;
   }
 
   const predLikes = Math.round(similar.reduce((s,x) => s + x.post.likes, 0) / similar.length);
-  const predComments = Math.round(similar.reduce((s,x) => s + x.post.comments, 0) / similar.length);
+  const predComments = Math.round(similar.reduce((s,x) => s + rc(x.post), 0) / similar.length);
   const predReposts = Math.round(similar.reduce((s,x) => s + (x.post.reposts || 0), 0) / similar.length);
   const predViews = Math.round(similar.reduce((s,x) => s + (x.post.views || 0), 0) / similar.length);
   const predTotal = predLikes + predComments + predReposts;
@@ -2376,7 +2386,7 @@ document.getElementById('genWeeklyReport')?.addEventListener('click', () => {
           <tr style="border-bottom:1px solid #1a1a2e"><td style="padding:8px">總瀏覽</td><td style="text-align:center;padding:8px">${tw.totalViews.toLocaleString()}</td><td style="text-align:center;padding:8px">${lw.totalViews.toLocaleString()}</td><td style="text-align:center;padding:8px">${delta(tw.totalViews, lw.totalViews)}</td></tr>
           <tr><td style="padding:8px;font-weight:700">總互動</td><td style="text-align:center;padding:8px;font-weight:700">${tw.totalEngagement.toLocaleString()}</td><td style="text-align:center;padding:8px;font-weight:700">${lw.totalEngagement.toLocaleString()}</td><td style="text-align:center;padding:8px">${delta(tw.totalEngagement, lw.totalEngagement)}</td></tr>
         </table>
-        ${tw.topPost ? `<p style="margin-top:16px;font-size:12px;color:var(--text-dim)">🏆 本週最佳貼文：${escapeHtml(tw.topPost.title)}（互動 ${(tw.topPost.likes||0)+(tw.topPost.comments||0)+(tw.topPost.reposts||0)}）</p>` : ''}
+        ${tw.topPost ? `<p style="margin-top:16px;font-size:12px;color:var(--text-dim)">🏆 本週最佳貼文：${escapeHtml(tw.topPost.title)}（互動 ${(tw.topPost.likes||0)+rc(tw.topPost)+(tw.topPost.reposts||0)}）</p>` : ''}
       </div>
     `;
   }).catch(err => {
@@ -3004,7 +3014,7 @@ function renderNlPostsList() {
           </div>
           <div style="text-align:right;white-space:nowrap;font-size:11px;color:var(--text-dim)">
             <div>❤️ ${(p.likes||0).toLocaleString()}</div>
-            <div>💬 ${p.comments||0}</div>
+            <div>💬 ${rc(p)}</div>
             <div>🔁 ${p.reposts||0}</div>
             ${(p.views||0) > 0 ? `<div>👁 ${(p.views||0).toLocaleString()}</div>` : ''}
             ${rate ? `<div style="color:var(--green)">${rate.toFixed(1)}%率</div>` : ''}
@@ -3272,7 +3282,7 @@ document.getElementById('nlGenerateBtn')?.addEventListener('click', async () => 
     count: rangePosts.length,
     totalViews: rangePosts.reduce((s,p) => s+(p.views||0),0),
     totalLikes: rangePosts.reduce((s,p) => s+p.likes,0),
-    totalComments: rangePosts.reduce((s,p) => s+p.comments,0),
+    totalComments: rangePosts.reduce((s,p) => s+rc(p),0),
     totalReposts: rangePosts.reduce((s,p) => s+(p.reposts||0),0),
   };
   stats.totalEng = stats.totalLikes + stats.totalComments + stats.totalReposts;
@@ -3324,7 +3334,7 @@ function nlBuildHtml({ results, stats, from, to, dateStr }) {
         <div style="font-size:15px;line-height:1.85;color:#222;white-space:pre-wrap">${escape(r.body)}</div>
         <div style="margin-top:14px;padding-top:12px;border-top:1px solid #f0f0f0;display:flex;gap:14px;font-size:12px;color:#aaa;flex-wrap:wrap">
           <span>❤️ ${(p.likes||0).toLocaleString()}</span>
-          <span>💬 ${p.comments||0}</span>
+          <span>💬 ${rc(p)}</span>
           <span>🔁 ${p.reposts||0}</span>
           ${(p.views||0) > 0 ? `<span>👁 ${(p.views||0).toLocaleString()}</span>` : ''}
           ${rate ? `<span style="color:#27ae60">互動率 ${rate.toFixed(2)}%</span>` : ''}
@@ -3383,7 +3393,7 @@ function nlBuildText({ results, stats, from, to, dateStr }) {
       lines.push(r.body);
     }
     lines.push('');
-    const engParts = [`❤️ ${p.likes||0}`, `💬 ${p.comments||0}`, `🔁 ${p.reposts||0}`];
+    const engParts = [`❤️ ${p.likes||0}`, `💬 ${rc(p)}`, `🔁 ${p.reposts||0}`];
     if ((p.views||0) > 0) engParts.push(`👁 ${(p.views||0).toLocaleString()}`);
     lines.push(engParts.join('  '));
     if (p.permalink) lines.push(`▶ ${p.permalink}`);
