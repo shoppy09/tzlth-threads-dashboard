@@ -2696,16 +2696,29 @@
       }
     ],
     "scheduled_at": "2026-12-21T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-17T09:36:45+08:00",
-    "published_at": null,
+    "published_at": "2026-12-21T19:03:20.916731+08:00",
     "error": null,
     "title": "在主管面前「被黑了」？職場像宮鬥劇，主管心裡算的卻是另一筆帳",
     "approved_hash": "922d96ff94862e90f9cf418bbadc8a54bc05b704be79345d0d84b6bb26deb274",
     "approved_at": "2026-12-17T09:36:45+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-21-FB-在主管面前被黑了.md",
-    "lease_acquired_at": "2026-12-21T19:00:00.478328+08:00"
+    "post_ids": [
+      "17964964641256125",
+      "17904126840405220",
+      "18349679458262586",
+      "18134419861860101",
+      "18089489378329648"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhNUgoXFVeu",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhNUgoXFVeu"
+    },
+    "resume": null
   },
   {
     "id": "25eddea3-81bb-434c-b2f3-1fd7efeb817d",
