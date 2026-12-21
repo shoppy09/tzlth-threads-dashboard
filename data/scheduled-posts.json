@@ -3025,7 +3025,7 @@
       }
     ],
     "scheduled_at": "2026-12-21T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-17T14:13:10+08:00",
     "published_at": null,
     "error": null,
@@ -3033,7 +3033,8 @@
     "approved_hash": "ac6f6e0855c342b9458a2c7dfa3295c651ebde9688b0de5abdf8d93a8a80a4be",
     "approved_at": "2026-12-17T14:13:10+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-21-Threads-業務用AI一個月.md"
+    "source_draft": "2026-12-21-Threads-業務用AI一個月.md",
+    "lease_acquired_at": "2026-12-21T11:00:00.527007+08:00"
   },
   {
     "id": "bf83f485-49a8-4acf-9202-19c5bc4e7544",
