@@ -540,7 +540,8 @@ function refreshDashboard() {
 
   if (n > 0) {
     const avgLikes = Math.round(filtered.reduce((s, p) => s + p.likes, 0) / n);
-    const avgComments = Math.round(filtered.reduce((s, p) => s + rc(p), 0) / n);
+    // 2026-12-21：讀者留言平均常不到 1 則，四捨五入成整數會全變 0 → 留一位小數
+    const avgComments = Math.round(filtered.reduce((s, p) => s + rc(p), 0) / n * 10) / 10;
     const avgReposts = Math.round(filtered.reduce((s, p) => s + (p.reposts || 0), 0) / n);
     const avgViews = Math.round(filtered.reduce((s, p) => s + (p.views || 0), 0) / n);
     document.getElementById('kpi-views').textContent = avgViews.toLocaleString();
@@ -554,7 +555,7 @@ function refreshDashboard() {
       : null;
 
     document.getElementById('kpi-likes').textContent = avgLikes.toLocaleString();
-    document.getElementById('kpi-comments').textContent = avgComments.toLocaleString();
+    document.getElementById('kpi-comments').textContent = avgComments.toFixed(1);
     document.getElementById('kpi-reposts').textContent = avgReposts.toLocaleString();
     document.getElementById('kpi-engagement').textContent = engRate + '%';
     document.getElementById('kpi-engagement-sub').textContent = avgViewRate
@@ -599,7 +600,7 @@ function refreshDashboard() {
           const prevAvgComments = prevPosts.reduce((s,p) => s + rc(p), 0) / prevPosts.length;
           const prevAvgViews = prevPosts.reduce((s,p) => s + (p.views||0), 0) / prevPosts.length;
           const avgLikesVal = Math.round(filtered.reduce((s, p) => s + p.likes, 0) / n);
-          const avgCommentsVal = Math.round(filtered.reduce((s, p) => s + rc(p), 0) / n);
+          const avgCommentsVal = filtered.reduce((s, p) => s + rc(p), 0) / n;
           const avgViewsVal = Math.round(filtered.reduce((s, p) => s + (p.views||0), 0) / n);
 
           const showDelta = (elId, current, previous) => {
@@ -612,7 +613,7 @@ function refreshDashboard() {
           };
 
           showDelta('kpi-likes-sub', avgLikesVal, prevAvgLikes);
-          showDelta('kpi-comments-sub', avgCommentsVal, Math.round(prevPosts.reduce((s,p)=>s+rc(p),0)/prevPosts.length));
+          showDelta('kpi-comments-sub', avgCommentsVal, prevPosts.reduce((s,p)=>s+rc(p),0)/prevPosts.length);
           showDelta('kpi-views-sub', avgViewsVal, prevAvgViews);
         }
       }
