@@ -11,7 +11,7 @@
  *   - 單篇格式（向後相容）：{ content, reply_text, scheduled_at }
  * DELETE /api/scheduled  body:{id}→ 取消排程（pending 才可取消，in_progress 拒絕）
  *
- * 安全：CORS Origin 驗證 + SHA 樂觀鎖
+ * 安全：全站登入（middleware.js，沒登入 401）→ 跨站請求防護（lib/request-guard.js：帶別站 Origin 403、寫入不是 JSON 415）→ 寫檔用 GitHub SHA 樂觀鎖（衝突 409）
  * 環境變數：GITHUB_SCHEDULE_TOKEN（Fine-Grained PAT，僅限本 repo Contents R/W）
  */
 

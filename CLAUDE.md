@@ -171,7 +171,7 @@ Phase 1 只做切割+預覽，實際發文（reply_to_id）在 Phase 2 實作。
 ## 新增功能（v21 升級）— 串文發布系統（Vercel 版）
 
 ### API 端點（api/ 目錄，Vercel Serverless Functions）
-- `GET /api/test-publish`：建立測試 container 驗證 Token 是否有 `threads_content_publish` 權限（不實際發布）；只做同源檢查
+- `GET /api/test-publish`：建立測試 container 驗證 Token 是否有 `threads_content_publish` 權限（不實際發布）；只做同源檢查。已知、不改（2026-12-22）：用 GET，不帶 Origin 的請求會通過 `guard`（仍要先登入）；後果只是多建一則不會發布的測試容器。這支以後若改成會真的發文，要一起改成 POST＋只收 JSON
 - `POST /api/publish-single`：發布單篇貼文（~32s，含 30s sleep）；前端依序呼叫實現串文發布
 - `GET /api/token-check`：快速確認 THREADS_ACCESS_TOKEN 是否已設定
 - ~~`GET /api/fetch-log`~~：2026-06-18 已刪除
@@ -244,6 +244,7 @@ Token 必須有 `threads_content_publish` scope，可用「測試發文權限」
 
 | 日期 | 修改內容 | 執行視窗 | 狀態 |
 |------|---------|---------|------|
+| 2026-12-22 | 【DEV】**排程端點檔頭的安全說明改成現況（HQ L399，Tim「執行」）**：`api/scheduled.js` 第 14 行原寫靠 CORS 驗證，改寫成登入→跨站防護→樂觀鎖；只改註解。另記 test-publish 用 GET 的已知情況、不改。詳 archive-2026-12 | HQ L399 | ✅ |
 | 2026-12-21 | 【DEV/SOC/GRW】**留言數分出讀者留言（HQ 1C，Tim「按照你的建議，執行」）**：抓取多存 `own_replies`、`reader_comments`（原值 `comments` 不動）；畫面、週報、匯出改看讀者留言；回覆沒抓完整寫 null；驗收時平均改一位小數 `aacde58`，正式站 7 項過。HQ tasks「看板留言數…續格」 | HQ 主場 `8e570af6` | ✅ |
 | 2026-12-20 | 【DEV】**A-28 狀態更正（HQ 6C，Tim「執行」）**：「長文串文 Phase 3」那行寫「空跑中」，實際 2026-11-08 起 11:00 原創正式發文。只改文件，不部署。詳 archive-2026-12 | HQ 6C | ✅ |
 | 2026-12-16 | 【DEV/SOC】**送出出錯≠沒發出（HQ tasks L125，6C，Tim「按照你的建議，執行」）**：送出出錯先查容器狀態，PUBLISHED 再送拿回原編號、FINISHED 再送；查不出或超過 16 分預算改回 pending＋resume 由補發接手；建容器 5xx 重試；測試加 12 段、舊版 16 項失敗。詳 archive-2026-12 | HQ 6C | ✅ |
@@ -263,11 +264,6 @@ Token 必須有 `threads_content_publish` scope，可用「測試發文權限」
 | 2026-10-18 | 【DEV/SOC】**串文全格（HQ tasks L831）**：`GET /me/replies` 依 replied_to 串接、排除回覆讀者，寫獨立檔 `thread-parts.json`（放進 threads-data.json 會逼近 Vercel 4.5MB）；cron.yml push 加重試。`6be26ac`。全文見 `CLAUDE-archive-2026-10.md` | 總部視窗 | ✅ |
 | 2026-10-18 | 【DEV/SEC】**寫入失敗與跨站防護（HQ 批次:B38）**：寫入類 API 同源＋JSON（`lib/request-guard.js`）、立即同步 POST 看 204、排程逾時標 failed 不重發＋failed_at、抓取器指標失敗沿用舊值過半不寫檔、server.js 綁 localhost。`f06b552`／`66588c3`。全文見 `CLAUDE-archive-2026-10.md` | 總部視窗 | ✅ |
 | 2026-10-15 | 【DEV】**部署結果比對（HQ L879，RCF-246）**：總部 `deploy_status.py 看板` 讀本 repo `/api/version`（10-15 線上 21e4f9b，之後只改不需部署的檔＝成功）；本檔部署行補「部署前先 commit、部署後查」。零程式碼改動。全文見 `CLAUDE-archive-2026-10.md` | 總部視窗 | ✅ |
-| 2026-10-03 | 【DEV/HR】常設描述逐條對照實際修 15 處（同步時間、粉絲數、分頁 8、欄位 UTC／無 isQuotePost、安全設定線上 vs 本機、env 6 個、端點清單、taskkill 警告）；本表套雙層制。全文見 `CLAUDE-archive-2026-10.md` | 總部視窗 | ✅ |
-| 2026-09-28 | 【DEV/SEC】新增公開端點 `api/version.js`（commit／deployment／node 大版本／region）＋`middleware.js` PUBLIC_API 精確清單 +1。函數數 10→11（上限 12；原記「11 個檔案」為 stale，實為 10）。CLI 部署：commit 可能為 null，deployment 必有（HQ tasks「其餘部署面 repo 無法自報正在服務的是哪一次部署」） | 總部視窗 | ✅ |
-| 2026-09-24 | 【DEV】新增 `.gitattributes`：文字檔一律以 LF 存入 repo、二進位檔明列不轉換（總部批次:B28／RCF-198 統一推送）。本 repo renormalize 零檔變動（index 原本即全為 LF）；零程式碼改動 | tzlth-hq（批次:B28） | ✅ |
-| 2026-09-08 | 【DEV】Gemini 換模 `2.5-flash`→`3.1-flash-lite`，四個呼叫點補 `thinkingBudget: 0`（3.5-flash-lite 拒收 thinkingConfig）。全文見 `CLAUDE-archive-2026-10.md` | 總部視窗 | ✅ |
-| 2026-08-30 | 【DEV】時段功能補 UTC→台灣時區轉換（四個 live 觸點原錯位 8 小時，載入邊界 `utcToTaipei()`）。全文見 `CLAUDE-archive-2026-10.md` | 總部視窗 | ✅ |
 
 ---
 ## 總部連結（TZLTH-HQ）
