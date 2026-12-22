@@ -2996,7 +2996,7 @@
       }
     ],
     "scheduled_at": "2026-12-22T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-17T14:13:10+08:00",
     "published_at": null,
     "error": null,
@@ -3004,7 +3004,8 @@
     "approved_hash": "ba2d5827fe37106893ab3366ceb6123d6c7033e68fa10f0cf05e6b5e7275898d",
     "approved_at": "2026-12-17T14:13:10+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-22-Threads-五年前的職涯計畫.md"
+    "source_draft": "2026-12-22-Threads-五年前的職涯計畫.md",
+    "lease_acquired_at": "2026-12-22T11:00:00.302449+08:00"
   },
   {
     "id": "42fcc2b7-8616-4d51-9f90-fd16ba1a2b30",
