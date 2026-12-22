@@ -8,7 +8,7 @@
 - **前端**：純 HTML/CSS/JS（index.html, style.css, app.js）
 - **部署平台**：Vercel（Serverless Functions，api/ 目錄）+ GitHub Actions（cron 資料同步）
 - **本機開發**：node server.js（port 3939）；server.js 保留供本機除錯，不部署至 Vercel
-- **資料同步**：由 **HQ** 的 `fetch-threads.yml` 排定每日台灣 09:00／21:00 執行本 repo 的 fetch-threads.js，commit threads-data.json + follower-history.json 回本 repo（實際到達常晚 5.5-7 小時）。本 repo 的 `cron.yml` **只剩手動觸發**（「立即同步」按鈕用），沒有排程（2026-10-03 更正，架構全貌見 HQ `projects/SYS-02-threads.md`）
+- **資料同步**：由 **HQ** 的 `fetch-threads.yml` 排定每日台灣 09:00／21:00 執行本 repo 的 fetch-threads.js，commit threads-data.json + follower-history.json 回本 repo（2026-12-03 起由 QStash 觸發、準時；之前常晚 5.5-7 小時）。本 repo 的 `cron.yml` **只剩手動觸發**，是總部 Actions 額度用完時的免費備援（本 repo 公開、不計費；`gh workflow run cron.yml -R shoppy09/tzlth-threads-dashboard`），沒有排程（2026-10-03 更正，架構全貌見 HQ `projects/SYS-02-threads.md`）
 - **資料讀取**：Vercel Functions 透過 GitHub raw URL 讀取（repo 為 public，branch: master；2026-10-28 起**不帶任何 token**，`lib/public-raw.js` 看狀態碼、逾時 15 秒——帶失效 token 讀公開檔會 404 並讓函式掛住，見修改記錄）
 - **AI**：Google Gemini API（**`gemini-3.1-flash-lite`**，直接 HTTPS 呼叫）。⚠️ 刻意不用 `gemini-flash-latest` 滾動別名——別名會被靜默熱抽換（官方僅承諾 2 週預告），而本站 AI 端點吃 30s 硬砍；釘版另使 soplint I13 能倒數退場日（`shutdown_date=null` 的別名 I13 直接跳過）。⛔ **2026-09-08 由 `gemini-2.5-flash` 遷移**（該版 2026-10-16 退場，RCF-123 補記三）：四個呼叫點（`api/nl-convert.js`／`api/ai-split-thread.js`／`server.js` ×2）同批換版並全數補 `generationConfig.thinkingConfig.thinkingBudget: 0`——其中 `nl-convert` 原本**連 `generationConfig` 都沒有**，等於 thinking 全開跑在 30s 砍線上。選 `3.1-flash-lite` 而非 `3.5-flash-lite`：後者**拒收 `thinkingConfig` 回 HTTP 400**（三次全失敗，照原案施工＝每次呼叫全掛）；亦非 `3.8-flash`（最慢 2.40s 且測試中 503/429 不穩）。實測 3.1-flash-lite 結構化負載中位 0.99s／最慢 1.03s，離散度最小。全文＝tzlth-hq `dev/gemini-migration-benchmark-2026-09-08.md`。⚠️ 原記「2.5-flash 實測 11.7s 正常」為 thinking 開啟時的舊值，換版後不再是本站的延遲基準。
 - **線上 URL**：https://threads-dashboard-lime.vercel.app
@@ -244,6 +244,7 @@ Token 必須有 `threads_content_publish` scope，可用「測試發文權限」
 
 | 日期 | 修改內容 | 執行視窗 | 狀態 |
 |------|---------|---------|------|
+| 2026-12-22 | 【DEV/FIN】**`cron.yml` 改當總部額度用完時的免費備援**（HQ 1B 第 6 版，Tim「執行」）：安裝補 `--ignore-scripts`、檔頭寫明用途；資料同步說明改成現況（QStash 準時）。詳 archive／HQ automations A-01 | HQ a4e18493 | ✅ |
 | 2026-12-22 | 【DEV】**排程端點檔頭的安全說明改成現況（HQ L399，Tim「執行」）**：`api/scheduled.js` 第 14 行原寫靠 CORS 驗證，改寫成登入→跨站防護→樂觀鎖；只改註解。另記 test-publish 用 GET 的已知情況、不改。詳 archive-2026-12 | HQ L399 | ✅ |
 | 2026-12-21 | 【DEV/SOC/GRW】**留言數分出讀者留言（HQ 1C，Tim「按照你的建議，執行」）**：抓取多存 `own_replies`、`reader_comments`（原值 `comments` 不動）；畫面、週報、匯出改看讀者留言；回覆沒抓完整寫 null；驗收時平均改一位小數 `aacde58`，正式站 7 項過。HQ tasks「看板留言數…續格」 | HQ 主場 `8e570af6` | ✅ |
 | 2026-12-20 | 【DEV】**A-28 狀態更正（HQ 6C，Tim「執行」）**：「長文串文 Phase 3」那行寫「空跑中」，實際 2026-11-08 起 11:00 原創正式發文。只改文件，不部署。詳 archive-2026-12 | HQ 6C | ✅ |

@@ -1,4 +1,7 @@
 name: Fetch Threads Data
+# 手動備援（2026-12-22，HQ tasks「Actions 12 月額度」）：平常由 HQ fetch-threads.yml 每天 09:00／21:00 抓；
+#   總部私有 repo 的 Actions 免費額度用完時改跑這支（本 repo 公開，標準主機不計費）。
+#   ⛔ 執行紀錄是公開的：不要印密鑰或回覆內文。
 on:
   workflow_dispatch:
 jobs:
@@ -13,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - run: npm ci
+      - run: npm ci --ignore-scripts   # 和 HQ 一致：不執行套件的安裝腳本
       - name: Fetch Threads data
         env:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
