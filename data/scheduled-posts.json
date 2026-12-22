@@ -2996,16 +2996,30 @@
       }
     ],
     "scheduled_at": "2026-12-22T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-17T14:13:10+08:00",
-    "published_at": null,
+    "published_at": "2026-12-22T11:03:55.925944+08:00",
     "error": null,
     "title": "照著五年前的職涯計畫走完，才發現那是五年前的你想要的",
     "approved_hash": "ba2d5827fe37106893ab3366ceb6123d6c7033e68fa10f0cf05e6b5e7275898d",
     "approved_at": "2026-12-17T14:13:10+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-22-Threads-五年前的職涯計畫.md",
-    "lease_acquired_at": "2026-12-22T11:00:00.302449+08:00"
+    "post_ids": [
+      "18072949742624579",
+      "18191991118422763",
+      "18135431755875347",
+      "18022406930748519",
+      "17920581732508287",
+      "18115283849350315"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhPCXxYIVyI",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhPCXxYIVyI"
+    },
+    "resume": null
   },
   {
     "id": "42fcc2b7-8616-4d51-9f90-fd16ba1a2b30",
