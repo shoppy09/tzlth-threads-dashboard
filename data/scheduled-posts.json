@@ -2967,16 +2967,26 @@
       }
     ],
     "scheduled_at": "2026-12-23T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-17T14:13:10+08:00",
-    "published_at": null,
+    "published_at": "2026-12-23T11:01:25.685259+08:00",
     "error": null,
     "title": "準備了十幾個問題來談的人，最先要的常常不是答案",
     "approved_hash": "e45e61ee0e1c1cbfff725e84f3b1a1ffa3b1442eae067f16303078f995c57f7d",
     "approved_at": "2026-12-17T14:13:10+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-23-Threads-顧問觀察帶問題清單來.md",
-    "lease_acquired_at": "2026-12-23T11:00:00.315053+08:00"
+    "post_ids": [
+      "17925231927517857",
+      "18168934021501478"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhRnKuvl9Tr",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhRnKuvl9Tr"
+    },
+    "resume": null
   },
   {
     "id": "fea508ec-1c4a-4e86-8b19-3d8a9b87b11a",
