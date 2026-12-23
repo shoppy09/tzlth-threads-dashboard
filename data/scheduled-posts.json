@@ -2670,7 +2670,7 @@
       }
     ],
     "scheduled_at": "2026-12-23T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-17T09:36:45+08:00",
     "published_at": null,
     "error": null,
@@ -2678,7 +2678,8 @@
     "approved_hash": "e2fa7b73245ff7d213de56a616cbc8a0e09fdf8640c0fd6a073e570d97d55643",
     "approved_at": "2026-12-17T09:36:45+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-23-FB-差點出包寫進自評.md"
+    "source_draft": "2026-12-23-FB-差點出包寫進自評.md",
+    "lease_acquired_at": "2026-12-23T19:00:00.187232+08:00"
   },
   {
     "id": "255d2c49-d9a8-4f44-bc25-9a9e8f2e1492",
