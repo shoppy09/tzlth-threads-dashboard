@@ -2626,7 +2626,7 @@
       }
     ],
     "scheduled_at": "2026-12-24T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-17T09:36:45+08:00",
     "published_at": null,
     "error": null,
@@ -2634,7 +2634,8 @@
     "approved_hash": "ff6353a3f8b8db69c507f008bb11dac5e6c25c4be233454c8fda566b2d2e5c46",
     "approved_at": "2026-12-17T09:36:45+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-24-FB-老鳥進新公司先看再動.md"
+    "source_draft": "2026-12-24-FB-老鳥進新公司先看再動.md",
+    "lease_acquired_at": "2026-12-24T19:00:00.251108+08:00"
   },
   {
     "id": "2a74f010-c465-40ed-925e-774406698cfc",
