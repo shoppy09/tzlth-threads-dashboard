@@ -2926,7 +2926,7 @@
       }
     ],
     "scheduled_at": "2026-12-24T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-17T14:13:10+08:00",
     "published_at": null,
     "error": null,
@@ -2934,7 +2934,8 @@
     "approved_hash": "d5f71ebac193c0fe688fc36c039c998ef3905fad0cfea36650fcfd251f739351",
     "approved_at": "2026-12-17T14:13:10+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-24-Threads-主管老闆同時要.md"
+    "source_draft": "2026-12-24-Threads-主管老闆同時要.md",
+    "lease_acquired_at": "2026-12-24T11:00:00.342220+08:00"
   },
   {
     "id": "0a51bce2-9355-4a3b-b646-16d2450bd1cf",
