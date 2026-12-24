@@ -2626,16 +2626,29 @@
       }
     ],
     "scheduled_at": "2026-12-24T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-17T09:36:45+08:00",
-    "published_at": null,
+    "published_at": "2026-12-24T19:03:10.783173+08:00",
     "error": null,
     "title": "老鳥換到新公司，前 6 週先看懂 4 件事再動手",
     "approved_hash": "ff6353a3f8b8db69c507f008bb11dac5e6c25c4be233454c8fda566b2d2e5c46",
     "approved_at": "2026-12-17T09:36:45+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-24-FB-老鳥進新公司先看再動.md",
-    "lease_acquired_at": "2026-12-24T19:00:00.251108+08:00"
+    "post_ids": [
+      "18121920509040159",
+      "18146920036714088",
+      "18103294085550304",
+      "18259114102309384",
+      "18123785596954846"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhVC5MvFg4l",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhVC5MvFg4l"
+    },
+    "resume": null
   },
   {
     "id": "2a74f010-c465-40ed-925e-774406698cfc",
