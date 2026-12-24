@@ -2926,16 +2926,27 @@
       }
     ],
     "scheduled_at": "2026-12-24T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-17T14:13:10+08:00",
-    "published_at": null,
+    "published_at": "2026-12-24T11:01:57.658868+08:00",
     "error": null,
     "title": "主管和老闆同時要你先做，先回這 3 句話",
     "approved_hash": "d5f71ebac193c0fe688fc36c039c998ef3905fad0cfea36650fcfd251f739351",
     "approved_at": "2026-12-17T14:13:10+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-24-Threads-主管老闆同時要.md",
-    "lease_acquired_at": "2026-12-24T11:00:00.342220+08:00"
+    "post_ids": [
+      "18406082116201235",
+      "17919747207595682",
+      "18155733043631340"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhUL9ivFlFd",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhUL9ivFlFd"
+    },
+    "resume": null
   },
   {
     "id": "0a51bce2-9355-4a3b-b646-16d2450bd1cf",
