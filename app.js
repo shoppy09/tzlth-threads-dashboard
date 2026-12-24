@@ -1614,51 +1614,6 @@ document.getElementById('importApiFile').addEventListener('change', e => {
 // ===== Period Filter =====
 document.getElementById('periodFilter').addEventListener('change', debounce(refreshDashboard, 200));
 
-// ===== Sync Button =====
-// 同步進度輪詢
-document.getElementById('syncBtn').addEventListener('click', async () => {
-  const btn = document.getElementById('syncBtn');
-  const icon = document.getElementById('syncIcon');
-  const text = document.getElementById('syncText');
-  const status = document.getElementById('syncStatus');
-
-  btn.disabled = true;
-  btn.style.opacity = '0.6';
-  icon.textContent = '⏳';
-  text.textContent = '同步中…';
-  status.textContent = '正在觸發 GitHub Actions...';
-
-  try {
-    // 2026-10-18（HQ 批次:B38）：改 POST＋JSON；失敗不再顯示 ✅（原本不看回應）
-    const res = await fetch('/api/trigger-sync', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: '{}'
-    });
-    let data = {};
-    try { data = await res.json(); } catch {}
-    if (!res.ok) throw new Error(data.message || data.error || `HTTP ${res.status}`);
-    // 2026-10-28（HQ 甲場，tasks「看板手動同步按鈕的 token 已失效」）：GITHUB_PAT 已移除，
-    // 後端走「未設定」分支回 triggered:false＋說明；原本顯示「✅ 已更新」與事實不符（沒有更新任何東西）
-    icon.textContent = data.triggered ? '✅' : 'ℹ️';
-    text.textContent = data.triggered ? '已觸發' : '每日自動';
-    status.textContent = data.triggered
-      ? '已觸發 GitHub Actions，約 7-9 分鐘後更新'
-      : (data.message || '資料每日 09:00 / 21:00（台灣時間）自動更新');
-  } catch (e) {
-    icon.textContent = '❌';
-    text.textContent = '失敗';
-    status.textContent = e.message;
-  }
-
-  setTimeout(() => {
-    btn.disabled = false;
-    btn.style.opacity = '1';
-    icon.textContent = '🔄';
-    text.textContent = '立即同步';
-  }, 5000);
-});
-
 // ===== Compare Toggle =====
 document.getElementById('compareToggle').addEventListener('click', function() {
   const active = this.dataset.active !== 'true';

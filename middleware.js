@@ -10,7 +10,7 @@
  *   - api/publish-single.js  只有 `method !== POST → 405`，零呼叫端認證 → 任何人 POST 即可用
  *                            THREADS_ACCESS_TOKEN 發文到 Tim 的 Threads（live: GET → 405 可達）
  *   - api/nl-convert.js / ai-split-thread.js  同樣零認證 → 可燒 GOOGLE_AI_API_KEY 額度
- *   - api/trigger-sync.js    連 method 檢查都沒有，任何 GET 即觸發 workflow dispatch
+ *   - api/trigger-sync.js    連 method 檢查都沒有，任何 GET 即觸發 workflow dispatch（2026-12-24 已刪除）
  *   - api/scheduled.js       僅 `if (origin && origin !== ALLOWED_ORIGIN)` → 不帶 Origin header
  *                            的 curl 直接通過（live: GET 無 Origin → 200）。CORS 不是認證機制。
  * → 改為 **default-deny**：matcher 涵蓋全站（含 /api），只有下方 PUBLIC_API 精確清單放行。

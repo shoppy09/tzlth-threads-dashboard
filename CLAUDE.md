@@ -17,7 +17,7 @@
 - **Vercel 環境變數（必填，5 個）**：THREADS_ACCESS_TOKEN / GOOGLE_AI_API_KEY / BASIC_AUTH_USER / BASIC_AUTH_PASSWORD（`middleware.js` 登入擋門，未設＝全站 503）/ GITHUB_SCHEDULE_TOKEN（`api/scheduled.js`）。2026-10-03 `vercel env ls` 與程式碼逐一對上；原只列前 3 個。⛔ **GITHUB_PAT 2026-10-28 已刪除**（原值是已刪的 classic token；Tim 照建議選「刪掉、按鈕改說明」，HQ tasks「看板手動同步按鈕的 token 已失效」）：手動同步按鈕改走「未設定」分支，顯示每日自動同步說明；要恢復手動觸發＝建只開本 repo Actions 讀寫的 fine-grained token 設回 GITHUB_PAT
 - **本機 .env**：THREADS_ACCESS_TOKEN, TOKEN_CREATED_AT, GOOGLE_AI_API_KEY（本機開發用）
 - **vercel.json**：maxDuration 60s（publish-single）/ 30s（nl-convert, ai-split-thread）；`"github":{"enabled":false}` 為廢棄設定已無效；**自動部署已透過 Ignored Build Step（Don't build anything / exit 0）正確停用**（2026-04-29 實際設定完成）
-- **⚠️ Hobby plan 12 函數上限**：目前 api/ 有 11 個檔案 = 11 個 Serverless Functions，剩餘 1 個名額（2026-09-28 實數：原記 11 時實為 10，加 `version.js` 後才是 11）。新增任何 api/*.js 前必須先確認總數不超過 12
+- **⚠️ Hobby plan 12 函數上限**：目前 api/ 有 10 個檔案 = 10 個 Serverless Functions，剩餘 2 個名額（2026-12-24 拿掉 `trigger-sync.js` 後實數）。新增任何 api/*.js 前必須先確認總數不超過 12
 - **GitHub Actions secret**：THREADS_ACCESS_TOKEN（Settings → Secrets and variables → Actions）
 - Newsletter API 路由：POST /api/nl-convert
 
@@ -122,10 +122,9 @@ curl "https://generativelanguage.googleapis.com/v1beta/models?key=YOUR_KEY"
 - **Debounce**：所有 filter 事件加 debounce（typeFilter 150ms、periodFilter 200ms、searchFilter 250ms）
 - **Error Boundaries**：generateInsights/Health/Suggestions 用 try-catch 包裝，錯誤時顯示友善訊息
 
-## syncBtn 操作說明
-- ⚠️ **2026-10-28 起 GITHUB_PAT 已刪除** ⇒ 按鈕一律走下一行「未設定」分支，前端顯示 ℹ️「每日自動」＋說明（原顯示 ✅「已更新」與事實不符，已改）。以下為設定 GITHUB_PAT 時的行為：點擊 → **POST** `api/trigger-sync.js`（JSON）觸發**本 repo** `cron.yml` 的 workflow_dispatch（需 GITHUB_PAT env var；跑的是本 repo GitHub Secrets 裡的 THREADS_ACCESS_TOKEN）；GitHub 回 204 才顯示 ✅，其餘顯示 ❌＋原因（2026-10-18 起，原本 GET、不看回應）
-- 若未設定 GITHUB_PAT → 顯示「資料每日 09:00 / 21:00（台灣時間）由 tzlth-hq fetch-threads.yml 自動更新」說明訊息（`app.js`／`api/trigger-sync.js` 實際字串，2026-10-03 對過）
-- 定時更新由 **HQ** `fetch-threads.yml` 執行，本 repo `cron.yml` 沒有排程
+## 資料更新時間
+- 「立即同步」按鈕與 `api/trigger-sync.js` 2026-12-24 拿掉（GITHUB_PAT 2026-10-28 刪除後，按了只會顯示說明）；總覽頁仍顯示「上次同步」時間
+- 每日 09:00／21:00（台灣）由 **HQ** `fetch-threads.yml` 更新；本 repo `cron.yml` 沒有排程，保留當額度用完時的手動備援（`gh workflow run cron.yml`）
 
 ## 新增功能（v20 升級）— 長文串文轉換器
 
@@ -178,7 +177,7 @@ Phase 1 只做切割+預覽，實際發文（reply_to_id）在 Phase 2 實作。
 - `GET /api/weekly-report`：讀本 repo（public）raw 的 threads-data.json 計算週報（需登入）
 - `POST /api/nl-convert`：Gemini 自然語言轉換
 - `POST /api/ai-split-thread`：Gemini 長文串文切割
-- `POST /api/trigger-sync`：觸發 GitHub Actions workflow_dispatch（需 GITHUB_PAT；只收 JSON；⚠️ 2026-10-28 起未設定，固定回 `triggered:false`＋每日自動同步說明）
+- ~~`POST /api/trigger-sync`~~：2026-12-24 已刪除
 - `GET /api/threads-data`：代理讀取本 repo raw 的 threads-data.json（2026-10-28 起不帶 token；**免登入**）
 - `GET /api/followers`：代理讀取 follower-history.json（**免登入**）
 - `GET/POST/DELETE /api/scheduled`：排程貼文清單讀寫 `data/scheduled-posts.json`（GITHUB_SCHEDULE_TOKEN；需登入）
@@ -244,6 +243,7 @@ Token 必須有 `threads_content_publish` scope，可用「測試發文權限」
 
 | 日期 | 修改內容 | 執行視窗 | 狀態 |
 |------|---------|---------|------|
+| 2026-12-24 | 【DEV】**拿掉「立即同步」按鈕與 `api/trigger-sync.js`（HQ 任務分組場 `8c65afd2`，Tim「都照建議，執行」）**：GITHUB_PAT 刪除後按鈕只會顯示說明；函式 11→10，`cron.yml` 保留。驗證見 HQ `dev/deploy-verify/SYS-02-2026-12-24-remove-sync-button.md` | HQ 對話 | ✅ |
 | 2026-12-22 | 【DEV/FIN】**`cron.yml` 改當總部額度用完時的免費備援**（HQ 1B 第 6 版，Tim「執行」）：安裝補 `--ignore-scripts`、檔頭寫明用途；資料同步說明改成現況（QStash 準時）。詳 archive／HQ automations A-01 | HQ a4e18493 | ✅ |
 | 2026-12-22 | 【DEV】**排程端點檔頭的安全說明改成現況（HQ L399，Tim「執行」）**：`api/scheduled.js` 第 14 行原寫靠 CORS 驗證，改寫成登入→跨站防護→樂觀鎖；只改註解。另記 test-publish 用 GET 的已知情況、不改。詳 archive-2026-12 | HQ L399 | ✅ |
 | 2026-12-21 | 【DEV/SOC/GRW】**留言數分出讀者留言（HQ 1C，Tim「按照你的建議，執行」）**：抓取多存 `own_replies`、`reader_comments`（原值 `comments` 不動）；畫面、週報、匯出改看讀者留言；回覆沒抓完整寫 null；驗收時平均改一位小數 `aacde58`，正式站 7 項過。HQ tasks「看板留言數…續格」 | HQ 主場 `8e570af6` | ✅ |
