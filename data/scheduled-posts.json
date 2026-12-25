@@ -2587,16 +2587,30 @@
       }
     ],
     "scheduled_at": "2026-12-25T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-17T09:36:45+08:00",
-    "published_at": null,
+    "published_at": "2026-12-25T19:03:54.828796+08:00",
     "error": null,
     "title": "對人客客氣氣，總是被欺負？他被開除後才懂的人際學問",
     "approved_hash": "8d01f7f5f9be5e43902dfe7e38a3200a42a755ad00f66a0450e0c5db1d4c64c1",
     "approved_at": "2026-12-17T09:36:45+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-25-FB-客氣被欺負的人際學問.md",
-    "lease_acquired_at": "2026-12-25T19:00:00.515694+08:00"
+    "post_ids": [
+      "18100095149168915",
+      "17900760981427166",
+      "18038310416882991",
+      "18368000638219506",
+      "18516802051100902",
+      "18123232120973560"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhXnsGZlS8b",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhXnsGZlS8b"
+    },
+    "resume": null
   },
   {
     "id": "6fe999b2-5d98-4104-ac72-39e58fc8fb32",
