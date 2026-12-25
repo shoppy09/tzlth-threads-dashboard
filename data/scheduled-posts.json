@@ -2899,16 +2899,30 @@
       }
     ],
     "scheduled_at": "2026-12-25T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-17T14:13:10+08:00",
-    "published_at": null,
+    "published_at": "2026-12-25T11:03:49.933342+08:00",
     "error": null,
     "title": "主管只傳一句「等一下來找我」，你已經想好最壞的結果",
     "approved_hash": "470e8574dcaf671706377ad73f7e8de6d5d899bdc353c001614b3845448ae6f6",
     "approved_at": "2026-12-17T14:13:10+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-25-Threads-等一下來找我.md",
-    "lease_acquired_at": "2026-12-25T11:00:00.479780+08:00"
+    "post_ids": [
+      "18062106056812701",
+      "17940963117410689",
+      "18113148668252324",
+      "18127066094073747",
+      "18138840805665859",
+      "18127241860987563"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhWwwdAoLLd",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhWwwdAoLLd"
+    },
+    "resume": null
   },
   {
     "id": "15445e14-0fb2-41f6-894a-d1720c99622a",
