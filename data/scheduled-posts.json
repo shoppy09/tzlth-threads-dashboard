@@ -2876,7 +2876,7 @@
       }
     ],
     "scheduled_at": "2026-12-26T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-17T14:13:10+08:00",
     "published_at": null,
     "error": null,
@@ -2884,7 +2884,8 @@
     "approved_hash": "efc341f8332d75c7faa64c7a32fc600f4f45d116b57e55c09d5a6697ea57a5f8",
     "approved_at": "2026-12-17T14:13:10+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-26-Threads-加薪後更不敢換.md"
+    "source_draft": "2026-12-26-Threads-加薪後更不敢換.md",
+    "lease_acquired_at": "2026-12-26T11:00:00.364271+08:00"
   },
   {
     "id": "71373b8e-05ac-4748-a9b3-7b3a9c7e6727",
