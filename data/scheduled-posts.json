@@ -2487,7 +2487,7 @@
       }
     ],
     "scheduled_at": "2026-12-26T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-17T09:36:45+08:00",
     "published_at": null,
     "error": null,
@@ -2495,7 +2495,8 @@
     "approved_hash": "d129e9e65488a48352c09f919f1db2edba0c47ec30384c73d96fecb26d6c1794",
     "approved_at": "2026-12-17T09:36:45+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-26-FB-重發-熱情消磨士氣.md"
+    "source_draft": "2026-12-26-FB-重發-熱情消磨士氣.md",
+    "lease_acquired_at": "2026-12-26T19:00:00.210629+08:00"
   },
   {
     "id": "4876d234-af88-4b61-9dfb-46e3a4a8f6a7",
