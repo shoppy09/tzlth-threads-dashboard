@@ -2487,16 +2487,28 @@
       }
     ],
     "scheduled_at": "2026-12-26T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-17T09:36:45+08:00",
-    "published_at": null,
+    "published_at": "2026-12-26T19:02:41.481881+08:00",
     "error": null,
     "title": "光靠熱情，士氣總有消磨殆盡的一天",
     "approved_hash": "d129e9e65488a48352c09f919f1db2edba0c47ec30384c73d96fecb26d6c1794",
     "approved_at": "2026-12-17T09:36:45+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-26-FB-重發-熱情消磨士氣.md",
-    "lease_acquired_at": "2026-12-26T19:00:00.210629+08:00"
+    "post_ids": [
+      "18006776652045126",
+      "17920543287502311",
+      "18096250058706316",
+      "18121210076138158"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhaMe5Oln-5",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhaMe5Oln-5"
+    },
+    "resume": null
   },
   {
     "id": "4876d234-af88-4b61-9dfb-46e3a4a8f6a7",
