@@ -2799,7 +2799,7 @@
       }
     ],
     "scheduled_at": "2026-12-27T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-23T18:27:55+08:00",
     "published_at": null,
     "error": null,
@@ -2807,7 +2807,8 @@
     "approved_hash": "2c2645a6a14101b656a4d06da1b4f733598dd524c3fdd44cc7e195f610a62388",
     "approved_at": "2026-12-23T18:27:55+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-27-FB-沒用的經驗只是太習慣.md"
+    "source_draft": "2026-12-27-FB-沒用的經驗只是太習慣.md",
+    "lease_acquired_at": "2026-12-27T19:00:00.736216+08:00"
   },
   {
     "id": "96353cfa-d6f6-421c-a67e-9f8d63dfe30c",
