@@ -3091,7 +3091,7 @@
       }
     ],
     "scheduled_at": "2026-12-27T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-23T20:26:09+08:00",
     "published_at": null,
     "error": null,
@@ -3099,7 +3099,8 @@
     "approved_hash": "e025be644a4550b324d38e34f98db69562203df0f522b8bf229bfa71e2e96159",
     "approved_at": "2026-12-23T20:26:09+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-27-Threads-做得快被說沒花心思.md"
+    "source_draft": "2026-12-27-Threads-做得快被說沒花心思.md",
+    "lease_acquired_at": "2026-12-27T11:00:00.298592+08:00"
   },
   {
     "id": "53655387-f551-4afa-ab9b-93c4a2ebf312",
