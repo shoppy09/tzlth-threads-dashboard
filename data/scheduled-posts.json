@@ -2813,7 +2813,7 @@
       }
     ],
     "scheduled_at": "2026-12-28T19:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-23T18:27:55+08:00",
     "published_at": null,
     "error": null,
@@ -2821,7 +2821,8 @@
     "approved_hash": "13d42f64e6b870cafcf4d6ddc4d79c4c5a57a023491dc6298731dd821278c740",
     "approved_at": "2026-12-23T18:27:55+08:00",
     "source": "hq-fb-cross",
-    "source_draft": "2026-12-28-FB-新人問為什麼.md"
+    "source_draft": "2026-12-28-FB-新人問為什麼.md",
+    "lease_acquired_at": "2026-12-28T19:00:00.237198+08:00"
   },
   {
     "id": "7c09691f-87f3-4cff-8be5-441972fdcb29",
