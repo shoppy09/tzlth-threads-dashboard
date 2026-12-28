@@ -2813,16 +2813,30 @@
       }
     ],
     "scheduled_at": "2026-12-28T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-23T18:27:55+08:00",
-    "published_at": null,
+    "published_at": "2026-12-28T19:03:50.021662+08:00",
     "error": null,
     "title": "新人問「為什麼要這樣做」，有人被當頂嘴，有人被當會做事",
     "approved_hash": "13d42f64e6b870cafcf4d6ddc4d79c4c5a57a023491dc6298731dd821278c740",
     "approved_at": "2026-12-23T18:27:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-28-FB-新人問為什麼.md",
-    "lease_acquired_at": "2026-12-28T19:00:00.237198+08:00"
+    "post_ids": [
+      "17928404142226182",
+      "18000734924840813",
+      "18126092945517561",
+      "18134983531695452",
+      "17936578338453495",
+      "18126492751959429"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhfWEq2lmTb",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhfWEq2lmTb"
+    },
+    "resume": null
   },
   {
     "id": "7c09691f-87f3-4cff-8be5-441972fdcb29",
