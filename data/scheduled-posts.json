@@ -2767,16 +2767,28 @@
       }
     ],
     "scheduled_at": "2026-12-29T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-23T18:27:55+08:00",
-    "published_at": null,
+    "published_at": "2026-12-29T19:02:40.935328+08:00",
     "error": null,
     "title": "自我介紹講到一半才發現太長，先別急著講完",
     "approved_hash": "ee0122d7e8733749cc71cece13e15579ff17082a8820d1c204c184f9ba822836",
     "approved_at": "2026-12-23T18:27:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-29-FB-自我介紹講到一半太長.md",
-    "lease_acquired_at": "2026-12-29T19:00:00.481003+08:00"
+    "post_ids": [
+      "18018530501765760",
+      "18102373199141858",
+      "18225514735358558",
+      "18103679195451288"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dhh63nkJdNx",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dhh63nkJdNx"
+    },
+    "resume": null
   },
   {
     "id": "8ef8f81f-dc21-44cf-89a2-d5bdfddfb9ac",
