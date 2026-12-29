@@ -3189,15 +3189,26 @@
       }
     ],
     "scheduled_at": "2026-12-29T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-23T21:14:09+08:00",
-    "published_at": null,
+    "published_at": "2026-12-29T11:01:59.228165+08:00",
     "error": null,
     "title": "被問想做什麼答不出來，有些人只是看過的工作太少",
     "approved_hash": "a9604e8939b6babab96fc6049c61986675bcfdcd831a59fd4098b4b8ac5b9b7c",
     "approved_at": "2026-12-23T21:14:09+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-29-Threads-顧問觀察答不出想做什麼.md",
-    "lease_acquired_at": "2026-12-29T11:00:00.180779+08:00"
+    "post_ids": [
+      "18187419628438966",
+      "18199398646402125",
+      "18121627295117697"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhhD73SFmF_",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhhD73SFmF_"
+    },
+    "resume": null
   }
 ]
