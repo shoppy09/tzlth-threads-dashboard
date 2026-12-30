@@ -3157,7 +3157,7 @@
       }
     ],
     "scheduled_at": "2026-12-30T15:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-29T22:37:09+08:00",
     "published_at": null,
     "error": null,
@@ -3165,6 +3165,7 @@
     "approved_hash": "98fa6c6ed1b11dfc76a5eca2b27e89928247d1513588fc0c43104a1a9ef9d9a2",
     "approved_at": "2026-12-29T22:37:09+08:00",
     "source": "hq-extra",
-    "source_draft": "2026-12-30-加發-選產業先看位置.md"
+    "source_draft": "2026-12-30-加發-選產業先看位置.md",
+    "lease_acquired_at": "2026-12-30T15:00:00.260012+08:00"
   }
 ]
