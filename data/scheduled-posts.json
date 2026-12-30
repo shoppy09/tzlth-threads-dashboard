@@ -3698,5 +3698,25 @@
     "approved_at": "2026-12-30T23:34:07+08:00",
     "source": "hq-extra",
     "source_draft": "2027-01-15-加發-讀書會適合誰.md"
+  },
+  {
+    "id": "fbafd125-f3bf-4827-af85-ca2acd32350c",
+    "type": "thread",
+    "posts": [
+      {
+        "seq": 1,
+        "content": "讀書會的意願調查，填到這週五\n​\n1 月 22 日（五）前填的，我會在週六一起看。\n​\n收到 10 份以上，而且時間、地點和費用對得上的人夠多，我就去訂場地，開放正式報名。有留 Email 的人，會收到通知。\n​\n如果還不夠，這次就先不訂場地，我會回頭想想，是題目、地點還是時段要換。\n​\n所以就算你只是有一點興趣，或是時間、地點剛好不方便，也可以填。你的回答會影響這場怎麼辦。\n​\n第一本想讀《做自己的生命設計師》，8 到 12 人，最快 3 月上旬的週六下午，桃園中壢或台北，預計每人 500 元，書自己準備。\n​\n現在只是調查意願，不是報名，也不用付錢：\nhttps://docs.google.com/forms/d/e/1FAIpQLSets51zQgGb5wNHsEBOt0-YbQxuHlSNR9AzEThvAthESndB0Q/viewform"
+      }
+    ],
+    "scheduled_at": "2027-01-20T13:00:00+08:00",
+    "status": "pending",
+    "created_at": "2026-12-30T23:34:19+08:00",
+    "published_at": null,
+    "error": null,
+    "title": "讀書會的意願調查，填到這週五",
+    "approved_hash": "64b9b2bb86332f51baecb31b7caf0bd8e372f35828221b217c3b9be16206901d",
+    "approved_at": "2026-12-30T23:34:19+08:00",
+    "source": "hq-extra",
+    "source_draft": "2027-01-20-加發-讀書會調查到週五.md"
   }
 ]
