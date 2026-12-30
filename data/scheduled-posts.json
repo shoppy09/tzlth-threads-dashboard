@@ -3658,5 +3658,25 @@
     "approved_at": "2026-12-30T23:33:43+08:00",
     "source": "hq-extra",
     "source_draft": "2027-01-11-加發-讀書會常見問題.md"
+  },
+  {
+    "id": "a23232af-1085-4eb4-8c37-7f786a0bfcf0",
+    "type": "thread",
+    "posts": [
+      {
+        "seq": 1,
+        "content": "讀書會為什麼只找 8 到 12 個人？\n​\n因為我希望每個人都說得到話。\n​\n人一多，常常是少數幾個人在講，其他人在聽。聽完覺得很有道理，回家還是不知道怎麼用在自己身上。\n​\n所以討論的時候，會再分成 3 到 4 個人一組，每個人輪流說。還沒想好，也可以先跳過。\n​\n最後留 30 分鐘給自己寫，把書裡的方法套到現在的工作。寫了什麼，要不要分享，你自己決定。\n​\n第一本想讀《做自己的生命設計師》，8 到 12 人，最快 3 月上旬的週六下午，桃園中壢或台北，預計每人 500 元，書自己準備。\n​\n現在只是調查意願，不是報名，也不用付錢。1 月 22 日前填的，我會一起看，再決定要不要訂場地：\nhttps://docs.google.com/forms/d/e/1FAIpQLSets51zQgGb5wNHsEBOt0-YbQxuHlSNR9AzEThvAthESndB0Q/viewform"
+      }
+    ],
+    "scheduled_at": "2027-01-13T13:00:00+08:00",
+    "status": "pending",
+    "created_at": "2026-12-30T23:33:54+08:00",
+    "published_at": null,
+    "error": null,
+    "title": "讀書會為什麼只找 8 到 12 個人？",
+    "approved_hash": "689c0f9eaba53e166af2fd88129f8974dc0d3efe535f08f64b536dc35fa09be2",
+    "approved_at": "2026-12-30T23:33:54+08:00",
+    "source": "hq-extra",
+    "source_draft": "2027-01-13-加發-讀書會為什麼八到十二人.md"
   }
 ]
