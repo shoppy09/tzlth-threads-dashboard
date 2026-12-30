@@ -3678,5 +3678,25 @@
     "approved_at": "2026-12-30T23:33:54+08:00",
     "source": "hq-extra",
     "source_draft": "2027-01-13-加發-讀書會為什麼八到十二人.md"
+  },
+  {
+    "id": "6aec1b0a-5ff1-4b0c-8995-a7d1affc24c1",
+    "type": "thread",
+    "posts": [
+      {
+        "seq": 1,
+        "content": "想解決工作上的事，適合來讀書會嗎？\n​\n要看你現在需要的是什麼。\n​\n如果你想聽聽別人遇到類似的事會怎麼想，或是讀了書卻一直沒用上，想找一段時間坐下來整理自己，讀書會適合你。\n​\n如果你急著改履歷、準備下週的面試，或是手上有一個決定要馬上做，讀書會幫不上太多忙。這些要看你個人的狀況，一對一談會比較適合。\n​\n讀書會裡，我負責帶討論，不會當場給個別建議。這件事先說清楚，你比較好決定要不要來。\n​\n第一本想讀《做自己的生命設計師》，8 到 12 人，最快 3 月上旬的週六下午，桃園中壢或台北，預計每人 500 元，書自己準備。\n​\n現在只是調查意願，不是報名，也不用付錢。1 月 22 日前填的，我會一起看，再決定要不要訂場地：\nhttps://docs.google.com/forms/d/e/1FAIpQLSets51zQgGb5wNHsEBOt0-YbQxuHlSNR9AzEThvAthESndB0Q/viewform"
+      }
+    ],
+    "scheduled_at": "2027-01-15T13:00:00+08:00",
+    "status": "pending",
+    "created_at": "2026-12-30T23:34:07+08:00",
+    "published_at": null,
+    "error": null,
+    "title": "想解決工作上的事，適合來讀書會嗎？",
+    "approved_hash": "634a31c98e2cc82a5c351cdfb34865747f7d94b1bdf37ecb3c2d357a04e1d19e",
+    "approved_at": "2026-12-30T23:34:07+08:00",
+    "source": "hq-extra",
+    "source_draft": "2027-01-15-加發-讀書會適合誰.md"
   }
 ]
