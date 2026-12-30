@@ -2669,16 +2669,29 @@
       }
     ],
     "scheduled_at": "2026-12-30T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-23T18:27:55+08:00",
-    "published_at": null,
+    "published_at": "2026-12-30T19:03:16.551234+08:00",
     "error": null,
     "title": "平均年薪 80.6 萬，為什麼 68% 的人都在平均以下？",
     "approved_hash": "b31a5637347aa835168bfe7e664d1ebd2ce6cb0ff1a4ee12edcaf496242299e6",
     "approved_at": "2026-12-23T18:27:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-30-FB-平均年薪八十萬.md",
-    "lease_acquired_at": "2026-12-30T19:00:00.560919+08:00"
+    "post_ids": [
+      "17989516275133164",
+      "18168036517500456",
+      "18040686203856954",
+      "18133950557308839",
+      "18116771636524972"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhkfqelnOV4",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhkfqelnOV4"
+    },
+    "resume": null
   },
   {
     "id": "aafcd6a6-7974-430b-8846-8f4d594f2bac",
