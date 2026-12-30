@@ -3157,15 +3157,25 @@
       }
     ],
     "scheduled_at": "2026-12-30T15:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-29T22:37:09+08:00",
-    "published_at": null,
+    "published_at": "2026-12-30T15:01:19.247364+08:00",
     "error": null,
     "title": "選產業之前，先看懂裡面有哪些位置",
     "approved_hash": "98fa6c6ed1b11dfc76a5eca2b27e89928247d1513588fc0c43104a1a9ef9d9a2",
     "approved_at": "2026-12-29T22:37:09+08:00",
     "source": "hq-extra",
     "source_draft": "2026-12-30-加發-選產業先看位置.md",
-    "lease_acquired_at": "2026-12-30T15:00:00.260012+08:00"
+    "post_ids": [
+      "18136039345884008",
+      "18125460659084016"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhkEMmBFZpv",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhkEMmBFZpv"
+    },
+    "resume": null
   }
 ]
