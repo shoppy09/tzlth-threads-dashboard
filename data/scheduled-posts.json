@@ -3578,5 +3578,25 @@
     "approved_at": "2026-12-30T16:06:21+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2027-01-09-Threads-朋友請你內推.md"
+  },
+  {
+    "id": "989b43ce-40c5-4464-bbc3-53d717f50bd1",
+    "type": "thread",
+    "posts": [
+      {
+        "seq": 1,
+        "content": "你最近最卡的，是哪一件事？\n​\n有人不確定自己適合往哪個方向走。\n​\n有人想換工作，但不知道從哪裡開始。\n​\n有人在現在的工作卡住，想改善，又不一定想換。\n​\n有人想在工作之外，發展第二條路。\n​\n這是我放在讀書會意願調查裡的一題。我想先知道大家卡在哪裡，再來準備當天的討論。\n​\n第一本想讀《做自己的生命設計師》，8 到 12 人，最快 3 月上旬的週六下午，桃園中壢或台北，預計每人 500 元，書自己準備。\n​\n現在只是調查意願，不是報名，也不用付錢。1 月 22 日前填的，我會一起看，再決定要不要訂場地：\nhttps://docs.google.com/forms/d/e/1FAIpQLSets51zQgGb5wNHsEBOt0-YbQxuHlSNR9AzEThvAthESndB0Q/viewform"
+      }
+    ],
+    "scheduled_at": "2027-01-04T13:00:00+08:00",
+    "status": "pending",
+    "created_at": "2026-12-30T23:33:10+08:00",
+    "published_at": null,
+    "error": null,
+    "title": "你最近最卡的，是哪一件事？",
+    "approved_hash": "3138f4d15ce3c674db76566ccb9f49386c93657f0553b2002d72610d120a362a",
+    "approved_at": "2026-12-30T23:33:10+08:00",
+    "source": "hq-extra",
+    "source_draft": "2027-01-04-加發-讀書會你最卡哪一件.md"
   }
 ]
