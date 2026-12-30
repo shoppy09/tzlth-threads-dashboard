@@ -3638,5 +3638,25 @@
     "approved_at": "2026-12-30T23:33:33+08:00",
     "source": "hq-extra",
     "source_draft": "2027-01-08-加發-讀書會中壢還是台北.md"
+  },
+  {
+    "id": "7f0eb11a-d7d4-4846-885e-1aa4e54775e1",
+    "type": "thread",
+    "posts": [
+      {
+        "seq": 1,
+        "content": "沒讀完，可以來嗎？一個人來，會不會很尷尬？\n​\n我想辦職涯讀書會，先回答四個你可能想問的問題。\n​\n沒讀完可以來嗎？可以。開場我會先講三個重點。\n​\n一個人來會不會尷尬？討論是 3 到 4 個人一組，每個人都會輪到，不會只有熟人在聊。\n​\n我說的事會不會傳出去？開場會先講好：現場說的話不外傳，不錄音、不錄影。\n​\n會不會一直推銷？參加的人不能推銷。我自己的服務只在最後講一次。\n​\n第一本想讀《做自己的生命設計師》，8 到 12 人，最快 3 月上旬的週六下午，桃園中壢或台北，預計每人 500 元，書自己準備。\n​\n現在只是調查意願，不是報名，也不用付錢。1 月 22 日前填的，我會一起看，再決定要不要訂場地：\nhttps://docs.google.com/forms/d/e/1FAIpQLSets51zQgGb5wNHsEBOt0-YbQxuHlSNR9AzEThvAthESndB0Q/viewform"
+      }
+    ],
+    "scheduled_at": "2027-01-11T13:00:00+08:00",
+    "status": "pending",
+    "created_at": "2026-12-30T23:33:43+08:00",
+    "published_at": null,
+    "error": null,
+    "title": "沒讀完，可以來嗎？一個人來，會不會很尷尬？",
+    "approved_hash": "756ecbab64c9daa1ce9eb4e799d83249c062f9c79327c721ef2204fc0d0dfd4d",
+    "approved_at": "2026-12-30T23:33:43+08:00",
+    "source": "hq-extra",
+    "source_draft": "2027-01-11-加發-讀書會常見問題.md"
   }
 ]
