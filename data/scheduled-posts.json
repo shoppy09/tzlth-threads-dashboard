@@ -2961,16 +2961,27 @@
       }
     ],
     "scheduled_at": "2026-12-30T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-23T20:26:09+08:00",
-    "published_at": null,
+    "published_at": "2026-12-30T11:01:57.767064+08:00",
     "error": null,
     "title": "收到錄取通知先別急著說好，回覆之前確認這 5 件事",
     "approved_hash": "16f8ddcf5c13bfde2da180f2d7cfa3024aedda55bf2b7344c9d46c9bbbe96e1b",
     "approved_at": "2026-12-23T20:26:09+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2026-12-30-Threads-錄取通知確認五件事.md",
-    "lease_acquired_at": "2026-12-30T11:00:00.208534+08:00"
+    "post_ids": [
+      "18112336559378008",
+      "18138492610747284",
+      "17979134901193289"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dhjouz8gCKR",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/Dhjouz8gCKR"
+    },
+    "resume": null
   },
   {
     "id": "ccc194fc-b38c-424b-9bf2-25a3f34eb474",
