@@ -2636,16 +2636,29 @@
       }
     ],
     "scheduled_at": "2026-12-31T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-23T18:27:55+08:00",
-    "published_at": null,
+    "published_at": "2026-12-31T19:03:31.789961+08:00",
     "error": null,
     "title": "年後一開工就提離職，主管心裡先算的是這 3 筆帳",
     "approved_hash": "219f0d82d2aaadfb21a962ea3fdfa137b2036d8ac2d63c0fc4097fc4ec136ad3",
     "approved_at": "2026-12-23T18:27:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2026-12-31-FB-年後開工提離職三筆帳.md",
-    "lease_acquired_at": "2026-12-31T19:00:00.322747+08:00"
+    "post_ids": [
+      "18135861991835794",
+      "18241614511323189",
+      "18019886030995167",
+      "18124989565976747",
+      "18102351239136961"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhnEdVxobos",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhnEdVxobos"
+    },
+    "resume": null
   },
   {
     "id": "a69d5575-86da-42cd-b473-6ffb67aa2ee3",
