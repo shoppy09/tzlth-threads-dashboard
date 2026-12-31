@@ -2934,7 +2934,7 @@
       }
     ],
     "scheduled_at": "2026-12-31T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-23T20:26:09+08:00",
     "published_at": null,
     "error": null,
@@ -2942,7 +2942,8 @@
     "approved_hash": "7c466864fdcc11216d94b563e8597aff0da46d768bbd1bec9938c39d9b74023b",
     "approved_at": "2026-12-23T20:26:09+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2026-12-31-Threads-剛到職遇到尾牙.md"
+    "source_draft": "2026-12-31-Threads-剛到職遇到尾牙.md",
+    "lease_acquired_at": "2026-12-31T11:00:00.344944+08:00"
   },
   {
     "id": "4ef9ca7a-7600-4a63-b04f-ff189d67a692",
