@@ -9,3 +9,5 @@ fetch-threads.js
 package.json
 package-lock.json
 thread-parts.json
+# 測試只在本機與 GitHub Actions 跑，不上線；看門狗也依這份清單判斷要不要部署（2026-12-31）
+tests/

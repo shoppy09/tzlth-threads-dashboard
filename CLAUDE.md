@@ -243,6 +243,7 @@ Token 必須有 `threads_content_publish` scope，可用「測試發文權限」
 
 | 日期 | 修改內容 | 執行視窗 | 狀態 |
 |------|---------|---------|------|
+| 2026-12-31 | 【DEV】**加排程接口離線測試 `tests/test_scheduled_api.js`**（HQ，RCF-319）：假 GitHub 跑新增、取消與擋下共 12 項；本機跑 `node --test tests/*.js`，雲端那支不跑它。`.vercelignore` 加 `tests/`，不用部署。詳 archive | HQ 主場 | ✅ |
 | 2026-12-24 | 【DEV】**拿掉「立即同步」按鈕與 `api/trigger-sync.js`（HQ 任務分組場 `8c65afd2`，Tim「都照建議，執行」）**：GITHUB_PAT 刪除後按鈕只會顯示說明；函式 11→10，`cron.yml` 保留。驗證見 HQ `dev/deploy-verify/SYS-02-2026-12-24-remove-sync-button.md` | HQ 對話 | ✅ |
 | 2026-12-22 | 【DEV/FIN】**`cron.yml` 改當總部額度用完時的免費備援**（HQ 1B 第 6 版，Tim「執行」）：安裝補 `--ignore-scripts`、檔頭寫明用途；資料同步說明改成現況（QStash 準時）。詳 archive／HQ automations A-01 | HQ a4e18493 | ✅ |
 | 2026-12-22 | 【DEV】**排程端點檔頭的安全說明改成現況（HQ L399，Tim「執行」）**：`api/scheduled.js` 第 14 行原寫靠 CORS 驗證，改寫成登入→跨站防護→樂觀鎖；只改註解。另記 test-publish 用 GET 的已知情況、不改。詳 archive-2026-12 | HQ L399 | ✅ |
