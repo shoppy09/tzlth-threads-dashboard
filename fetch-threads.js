@@ -119,6 +119,23 @@ async function getPostInsights(postId) {
   }
 }
 
+// 同時讀幾篇的數據（2027-01，HQ tasks「Threads 抓取減少舊文更新」）：原本一篇讀完才讀下一篇，約 1,000 篇要 4～10 分鐘。
+//   總呼叫次數不變，只是不排隊；單篇失敗照樣回 null，由主迴圈沿用上一份。要退回一篇一篇讀：改成 1。
+const INSIGHT_CONCURRENCY = 5;
+async function getAllInsights(threads) {
+  const out = new Array(threads.length);
+  let next = 0, done = 0;
+  const worker = async () => {
+    while (next < threads.length) {
+      const i = next++;
+      out[i] = await getPostInsights(threads[i].id);
+      if (++done % 50 === 0) console.log(`   ${done}/${threads.length} 篇已處理...`);
+    }
+  };
+  await Promise.all(Array.from({ length: INSIGHT_CONCURRENCY }, worker));
+  return out;
+}
+
 // 上一份 threads-data.json（HQ fetch-threads.yml checkout 本 repo master，檔案就在這裡）
 function loadPreviousPosts() {
   try {
@@ -302,9 +319,11 @@ async function main() {
   let insightFailed = 0;
   let insightCarried = 0;
 
+  const insightsList = await getAllInsights(threads);
+
   for (let i = 0; i < threads.length; i++) {
     const t = threads[i];
-    let insights = await getPostInsights(t.id);
+    let insights = insightsList[i];
     if (insights === null) {
       // API 失敗：沿用上一份的數值（新貼文沒有上一份 → 只能 0，照樣計入失敗數）
       insightFailed++;
@@ -348,10 +367,7 @@ async function main() {
     //   而總部私有 repo 的 Actions 免費額度 12 月預估會不夠。官方速率規則是「每 24 小時 4800×曝光數」次
     //   （developers.facebook.com/docs/threads/overview，Rate limiting 節，2026-12-05 讀），沒有每秒限制的說法。
     //   失敗處理不變：單篇失敗沿用上一份數值並計數，失敗超過一半不寫檔、結束碼 1（下方 3b）。
-    //   要恢復停頓：在下面 console.log 那行之後加回 `await sleep(1500);`。
-    if ((i + 1) % 5 === 0) {
-      console.log(`   ${i + 1}/${threads.length} 篇已處理...`);
-    }
+    //   要放慢：把 INSIGHT_CONCURRENCY 改小（2027-01 起同時讀 5 篇，總次數不變）。
   }
 
   // 3b. 指標失敗太多 → 不寫檔、結束碼 1（HQ workflow 的 commit 步驟因此跳過、Actions 變紅燈寄信）
@@ -448,4 +464,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { classifyApiError, getWithRetry, get, buildThreadParts, getAllReplies, getPostInsights, writeThreadParts, applyReaderCounts };
+module.exports = { classifyApiError, getWithRetry, get, buildThreadParts, getAllReplies, getPostInsights, getAllInsights, writeThreadParts, applyReaderCounts };

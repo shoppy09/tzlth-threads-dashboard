@@ -243,6 +243,7 @@ Token 必須有 `threads_content_publish` scope，可用「測試發文權限」
 
 | 日期 | 修改內容 | 執行視窗 | 狀態 |
 |------|---------|---------|------|
+| 2027-01-01 | 【DEV】**抓取改成同時讀 5 篇的數據**（HQ 待辦分組第 8 份，Tim「按照你的建議，執行」）：總請求數、資料格式、失敗保護都不變；退回＝`INSIGHT_CONCURRENCY` 改 1。新測試 `tests/test_insights_concurrency.js`。雲端試跑 2027-01-01 17:52 過關（run 53121898740，小主機）：994 篇、失敗 0，逐篇那段 42 秒（同日早班 406 秒），整次 2 分 34 秒。詳 archive-2027-01 | HQ 對話 `06125b48` | ✅ |
 | 2026-12-31 | 【DEV】**加排程接口離線測試 `tests/test_scheduled_api.js`**（HQ，RCF-319）：假 GitHub 跑新增、取消與擋下共 12 項；本機跑 `node --test tests/*.js`，雲端那支不跑它。`.vercelignore` 加 `tests/`，不用部署。詳 archive | HQ 主場 | ✅ |
 | 2026-12-24 | 【DEV】**拿掉「立即同步」按鈕與 `api/trigger-sync.js`（HQ 任務分組場 `8c65afd2`，Tim「都照建議，執行」）**：GITHUB_PAT 刪除後按鈕只會顯示說明；函式 11→10，`cron.yml` 保留。驗證見 HQ `dev/deploy-verify/SYS-02-2026-12-24-remove-sync-button.md` | HQ 對話 | ✅ |
 | 2026-12-22 | 【DEV/FIN】**`cron.yml` 改當總部額度用完時的免費備援**（HQ 1B 第 6 版，Tim「執行」）：安裝補 `--ignore-scripts`、檔頭寫明用途；資料同步說明改成現況（QStash 準時）。詳 archive／HQ automations A-01 | HQ a4e18493 | ✅ |
