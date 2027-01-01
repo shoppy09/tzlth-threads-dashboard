@@ -2599,16 +2599,28 @@
       }
     ],
     "scheduled_at": "2027-01-01T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-23T18:27:55+08:00",
-    "published_at": null,
+    "published_at": "2027-01-01T19:02:35.431106+08:00",
     "error": null,
     "title": "怕選錯方向？先別選，做兩週小實驗",
     "approved_hash": "8cab11a0f5203a76011ebdddc861aabbf7f1acf078c3bb6f2d5efe5ab7cc94a3",
     "approved_at": "2026-12-23T18:27:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2027-01-01-FB-怕選錯兩週小實驗.md",
-    "lease_acquired_at": "2027-01-01T19:00:00.196836+08:00"
+    "post_ids": [
+      "18125996920975941",
+      "17925621519466716",
+      "18115533367901833",
+      "18123039389120007"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhppQIolobx",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhppQIolobx"
+    },
+    "resume": null
   },
   {
     "id": "bba03039-3ca3-4daf-97dc-1999a3f23a96",
