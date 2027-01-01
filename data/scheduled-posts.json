@@ -2920,16 +2920,30 @@
       }
     ],
     "scheduled_at": "2027-01-01T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-23T20:26:09+08:00",
-    "published_at": null,
+    "published_at": "2027-01-01T11:03:56.814093+08:00",
     "error": null,
     "title": "新主管比你小八歲，先別急著證明你比較懂",
     "approved_hash": "19dc9700bbd4f9cf8ef66798fbcf60ba3eb58225decd93fee3912e8d99bd5b83",
     "approved_at": "2026-12-23T20:26:09+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2027-01-01-Threads-新主管比你小八歲.md",
-    "lease_acquired_at": "2027-01-01T11:00:00.306826+08:00"
+    "post_ids": [
+      "17981678570964537",
+      "18393248899232392",
+      "18207725788382776",
+      "18144841294652040",
+      "17908636191681185",
+      "18138389962688308"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhoyUj9G_sJ",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhoyUj9G_sJ"
+    },
+    "resume": null
   },
   {
     "id": "cc7bb8ec-e49a-4f3e-aa85-448ea0a8a35c",
