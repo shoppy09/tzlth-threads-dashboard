@@ -2605,16 +2605,28 @@
       }
     ],
     "scheduled_at": "2027-01-02T19:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-23T18:27:55+08:00",
-    "published_at": null,
+    "published_at": "2027-01-02T19:02:39.317282+08:00",
     "error": null,
     "title": "工作真的只是「協助」，履歷怎麼寫才看得出你做了哪一段？",
     "approved_hash": "d3329f3d95618c6d98ee3385070e55a6b014ab886859383ec8dce03327fb2a83",
     "approved_at": "2026-12-23T18:27:55+08:00",
     "source": "hq-fb-cross",
     "source_draft": "2027-01-02-FB-真的只是協助履歷怎麼寫.md",
-    "lease_acquired_at": "2027-01-02T19:00:00.484372+08:00"
+    "post_ids": [
+      "18104713421422366",
+      "17917998327593017",
+      "18467243518131511",
+      "18078647747764845"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhsODG1Iai1",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhsODG1Iai1"
+    },
+    "resume": null
   },
   {
     "id": "aae14201-6370-47b0-97ec-ff8f2c56876a",
