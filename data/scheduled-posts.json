@@ -2905,16 +2905,30 @@
       }
     ],
     "scheduled_at": "2027-01-02T11:00:00+08:00",
-    "status": "in_progress",
+    "status": "published",
     "created_at": "2026-12-23T20:26:09+08:00",
-    "published_at": null,
+    "published_at": "2027-01-02T11:03:53.185550+08:00",
     "error": null,
     "title": "婉拒過的公司又開缺，第一封訊息先別只寫你很有興趣",
     "approved_hash": "833ab2e879bb18d6e39e756f2023b66377655f7ae129750fee2cfdc9f95cbf6f",
     "approved_at": "2026-12-23T20:26:09+08:00",
     "source": "hq-threads-approve",
     "source_draft": "2027-01-02-Threads-婉拒過的公司又開缺.md",
-    "lease_acquired_at": "2027-01-02T11:00:00.444588+08:00"
+    "post_ids": [
+      "17996267963867254",
+      "18017983787768165",
+      "18118522265351195",
+      "18108428366540671",
+      "17996837955094331",
+      "18133546765915115"
+    ],
+    "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhrXHcOgOQ5",
+    "readback": {
+      "ok": true,
+      "mismatch": [],
+      "permalink": "https://www.threads.com/@cda_pu_positive_thinking/post/DhrXHcOgOQ5"
+    },
+    "resume": null
   },
   {
     "id": "22d1372f-8475-4e81-b80f-5b6e26cb10ce",
