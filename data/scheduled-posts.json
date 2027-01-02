@@ -2905,7 +2905,7 @@
       }
     ],
     "scheduled_at": "2027-01-02T11:00:00+08:00",
-    "status": "pending",
+    "status": "in_progress",
     "created_at": "2026-12-23T20:26:09+08:00",
     "published_at": null,
     "error": null,
@@ -2913,7 +2913,8 @@
     "approved_hash": "833ab2e879bb18d6e39e756f2023b66377655f7ae129750fee2cfdc9f95cbf6f",
     "approved_at": "2026-12-23T20:26:09+08:00",
     "source": "hq-threads-approve",
-    "source_draft": "2027-01-02-Threads-婉拒過的公司又開缺.md"
+    "source_draft": "2027-01-02-Threads-婉拒過的公司又開缺.md",
+    "lease_acquired_at": "2027-01-02T11:00:00.444588+08:00"
   },
   {
     "id": "22d1372f-8475-4e81-b80f-5b6e26cb10ce",
